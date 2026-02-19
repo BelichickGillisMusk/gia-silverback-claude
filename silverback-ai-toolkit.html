@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silverback AI — SMS Funnel Toolkit</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --charcoal: #111111;
+    --card: #161616;
+    --silver: #c8c8c8;
+    --silver-dim: #555555;
+    --white: #f4f2ee;
+    --accent: #e8c96d;
+    --accent-dim: #c9a83a;
+    --green: #4ade80;
+    --blue: #60a5fa;
+    --red: #f87171;
+    --border: rgba(200,200,200,0.08);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* LAYOUT */
+  .app {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+
+  /* HEADER */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 48px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 3px;
+  }
+
+  .logo-hex {
+    width: 36px; height: 36px;
+    background: var(--accent);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    border: 1px solid rgba(232,201,109,0.3);
+    padding: 6px 14px;
+    text-transform: uppercase;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 40px;
+    background: var(--charcoal);
+    padding: 4px;
+    border-radius: 2px;
+    width: fit-content;
+  }
+
+  .tab-btn {
+    padding: 10px 24px;
+    background: transparent;
+    border: none;
+    color: var(--silver-dim);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 2px;
+  }
+
+  .tab-btn.active {
+    background: var(--accent);
+    color: var(--black);
+    font-weight: 600;
+  }
+
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* SECTION HEADERS */
+  .pane-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .pane-sub {
+    font-size: 14px;
+    color: var(--silver-dim);
+    font-weight: 300;
+    margin-bottom: 40px;
+    line-height: 1.6;
+  }
+
+  /* ==============================
+     SMS SEQUENCE BUILDER
+  ============================== */
+
+  .sms-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .sms-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 32px;
+    position: relative;
+  }
+
+  .sms-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+  }
+
+  .sms-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .sms-step {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .sms-trigger {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--silver-dim);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+  }
+
+  .sms-bubble {
+    background: #1a2a1a;
+    border: 1px solid rgba(74,222,128,0.15);
+    border-radius: 0 12px 12px 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--white);
+    font-weight: 300;
+    position: relative;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .sms-bubble::before {
+    content: 'SILVERBACK AI';
+    position: absolute;
+    top: -8px;
+    left: 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--green);
+    background: var(--card);
+    padding: 0 8px;
+  }
+
+  .sms-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .sms-option {
+    background: rgba(232,201,109,0.08);
+    border: 1px solid rgba(232,201,109,0.2);
+    padding: 8px 16px;
+    font-size: 13px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+    color: var(--accent);
+  }
+
+  .sms-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .copy-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: var(--black);
+    border: none;
+    padding: 10px 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 600;
+  }
+
+  .copy-btn:hover { background: var(--white); }
+  .copy-btn.copied { background: var(--green); color: #000; }
+
+  .sms-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--silver);
+    border: 1px solid var(--border);
+    padding: 10px 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .sms-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* RESPONSE BRANCHES */
+  .branch-tree {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    margin-top: 8px;
+  }
+
+  .branch-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--silver-dim);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .branch-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 16px;
+    margin-bottom: 12px;
+    align-items: start;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .branch-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .branch-trigger {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    padding-top: 2px;
+  }
+
+  .branch-response {
+    font-size: 13px;
+    color: var(--silver);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* CONNECTOR */
+  .flow-connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px 0;
+  }
+
+  .connector-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    max-width: 100px;
+  }
+
+  .connector-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--silver-dim);
+    text-transform: uppercase;
+  }
+
+  /* ==============================
+     GUIDED INTAKE FORM
+  ============================== */
+
+  .form-progress {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 40px;
+    align-items: center;
+  }
+
+  .progress-step {
+    width: 32px; height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    transition: background 0.3s;
+  }
+  .progress-step.done { background: var(--accent); }
+  .progress-step.current { background: var(--accent); opacity: 0.5; }
+
+  .progress-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--silver-dim);
+    letter-spacing: 2px;
+    margin-left: 8px;
+  }
+
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 40px;
+    display: none;
+    animation: slideIn 0.4s ease;
+  }
+
+  .question-card.active { display: block; }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .q-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 8px;
+    line-height: 1.1;
+  }
+
+  .q-hint {
+    font-size: 13px;
+    color: var(--silver-dim);
+    font-weight: 300;
+    margin-bottom: 32px;
+    font-style: italic;
+  }
+
+  /* Choice buttons */
+  .choices {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .choice-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 16px 20px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    width: 100%;
+    color: var(--white);
+  }
+
+  .choice-btn:hover {
+    border-color: rgba(232,201,109,0.4);
+    background: rgba(232,201,109,0.05);
+  }
+
+  .choice-btn.selected {
+    border-color: var(--accent);
+    background: rgba(232,201,109,0.1);
+  }
+
+  .choice-letter {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--accent);
+    letter-spacing: 1px;
+    min-width: 24px;
+    line-height: 1.2;
+  }
+
+  .choice-content {
+    flex: 1;
+  }
+
+  .choice-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .choice-desc {
+    font-size: 12px;
+    color: var(--silver-dim);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* "Something else" expander */
+  .other-input {
+    display: none;
+    width: 100%;
+    background: rgba(0,0,0,0.4);
+    border: none;
+    border-bottom: 1px solid rgba(200,200,200,0.2);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    padding: 12px 4px;
+    outline: none;
+    margin-top: 16px;
+    transition: border-color 0.3s;
+  }
+  .other-input.visible { display: block; }
+  .other-input:focus { border-bottom-color: var(--accent); }
+
+  /* Scale */
+  .scale-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .scale-pill {
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--silver-dim);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 2px;
+  }
+  .scale-pill:hover, .scale-pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--black);
+    font-weight: 600;
+  }
+
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--silver-dim);
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+  }
+
+  /* Text input */
+  .text-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(200,200,200,0.2);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+    padding: 12px 0;
+    outline: none;
+    margin-bottom: 8px;
+    transition: border-color 0.3s;
+  }
+  .text-input:focus { border-bottom-color: var(--accent); }
+
+  /* Navigation */
+  .q-nav {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 32px;
+  }
+
+  .next-btn {
+    background: var(--accent);
+    color: var(--black);
+    border: none;
+    padding: 14px 32px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .next-btn:hover { background: var(--white); }
+  .next-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  .back-btn {
+    background: transparent;
+    color: var(--silver-dim);
+    border: 1px solid var(--border);
+    padding: 14px 24px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .back-btn:hover { color: var(--white); border-color: var(--silver); }
+
+  /* Contextual insight box */
+  .insight-box {
+    background: rgba(232,201,109,0.06);
+    border: 1px solid rgba(232,201,109,0.2);
+    padding: 16px 20px;
+    margin-top: 20px;
+    display: none;
+  }
+  .insight-box.visible { display: block; }
+
+  .insight-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .insight-text {
+    font-size: 13px;
+    color: var(--silver);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* Contact step */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 8px;
+  }
+
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .input-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--silver-dim);
+    text-transform: uppercase;
+  }
+
+  /* SUCCESS */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 80px 40px;
+    border: 1px solid rgba(232,201,109,0.2);
+    background: rgba(232,201,109,0.03);
+    animation: slideIn 0.5s ease;
+  }
+  .success-screen.visible { display: block; }
+
+  .success-gorilla { font-size: 64px; margin-bottom: 24px; }
+
+  .success-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .success-body {
+    font-size: 16px;
+    color: var(--silver);
+    font-weight: 300;
+    line-height: 1.9;
+    max-width: 480px;
+    margin: 0 auto 32px;
+  }
+
+  .success-detail {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--silver-dim);
+    text-transform: uppercase;
+  }
+
+  /* ==============================
+     TEMPLATES TAB
+  ============================== */
+
+  .templates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px;
+  }
+
+  .template-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 28px;
+    transition: border-color 0.2s;
+  }
+  .template-card:hover { border-color: rgba(232,201,109,0.3); }
+
+  .template-industry {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .template-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .template-pain {
+    font-size: 13px;
+    color: var(--silver-dim);
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .template-msg {
+    background: rgba(0,0,0,0.4);
+    border-left: 2px solid var(--accent);
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--silver);
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 16px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    .contact-grid { grid-template-columns: 1fr; }
+    .templates-grid { grid-template-columns: 1fr; }
+    .tabs { flex-wrap: wrap; width: 100%; }
+    .tab-btn { flex: 1; text-align: center; }
+    .question-card { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo">
+      <div class="logo-hex">🦍</div>
+      SILVERBACK AI
+    </div>
+    <div class="badge">// Lead Capture Toolkit</div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('sms', this)">SMS Sequences</button>
+    <button class="tab-btn" onclick="switchTab('form', this)">Guided Form</button>
+    <button class="tab-btn" onclick="switchTab('templates', this)">Industry Templates</button>
+  </div>
+
+  <!-- ==============================
+       TAB 1: SMS SEQUENCES
+  ============================== -->
+  <div class="tab-pane active" id="tab-sms">
+    <div class="pane-title">SMS Outreach Sequence</div>
+    <p class="pane-sub">Three-text funnel. Copy, customize the name, and send. Each message builds on the last — tap A/B/C/D responses guide you to the right follow-up. Works from your phone in under 60 seconds.</p>
+
+    <div class="sms-flow">
+
+      <!-- TEXT 1 -->
+      <div class="sms-card">
+        <div class="sms-card-header">
+          <div class="sms-step">// Text 01 — The Opener</div>
+          <div class="sms-trigger">Send cold or warm</div>
+        </div>
+
+        <div class="sms-bubble" id="sms1text">Hey [NAME] 👋 Quick question — what's eating most of your time at work right now?
+
+Reply with a letter:
+
+A) Paperwork, reports & forms
+B) Scheduling, follow-ups & reminders  
+C) Spreadsheets & manual data entry
+D) Something else is killing me
+
+— Bryan @ Silverback AI (takes 5 sec to reply)</div>
+
+        <div class="sms-actions">
+          <button class="copy-btn" onclick="copyText('sms1text', this)">📋 Copy Text</button>
+          <a class="sms-btn" href="sms:?&body=Hey [NAME] 👋 Quick question — what's eating most of your time at work right now?%0A%0AReply with a letter:%0A%0AA) Paperwork, reports %26 forms%0AB) Scheduling, follow-ups %26 reminders  %0AC) Spreadsheets %26 manual data entry%0AD) Something else is killing me%0A%0A— Bryan @ Silverback AI (takes 5 sec to reply)">📱 Open in Messages</a>
+        </div>
+
+        <div class="branch-tree">
+          <div class="branch-title">// How to respond based on their reply</div>
+          <div class="branch-item">
+            <div class="branch-trigger">Reply A →<br><small style="color:#555">Paperwork</small></div>
+            <div class="branch-response">Send Text 2A — reporting/forms angle. Ask about weekly reports, compliance docs, invoices.</div>
+          </div>
+          <div class="branch-item">
+            <div class="branch-trigger">Reply B →<br><small style="color:#555">Scheduling</small></div>
+            <div class="branch-response">Send Text 2B — calendar/CRM angle. Ask about follow-up reminders, appointment confirmations, no-shows.</div>
+          </div>
+          <div class="branch-item">
+            <div class="branch-trigger">Reply C →<br><small style="color:#555">Spreadsheets</small></div>
+            <div class="branch-response">Send Text 2C — data entry angle. Ask if they're copy-pasting between systems or building reports manually.</div>
+          </div>
+          <div class="branch-item">
+            <div class="branch-trigger">Reply D →<br><small style="color:#555">Something else</small></div>
+            <div class="branch-response">Send Text 2D — open discovery. Ask them to describe it in one sentence. This is your hottest lead — they have a specific problem.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-connector">
+        <div class="connector-line"></div>
+        <div class="connector-label">After they reply</div>
+        <div class="connector-line"></div>
+      </div>
+
+      <!-- TEXT 2 -->
+      <div class="sms-card">
+        <div class="sms-card-header">
+          <div class="sms-step">// Text 02 — Dig Into The Pain</div>
+          <div class="sms-trigger">Send after they reply to Text 01</div>
+        </div>
+
+        <div class="sms-bubble" id="sms2text">Got it — that's actually a really common one and 100% fixable with the right setup.
+
+If that was just handled automatically, what would that actually change for you?
+
+A) More time with my family / kids
+B) Actually grow my business
+C) Less stress, better sleep honestly
+D) All three — I'm running on fumes
+
+— Bryan @ Silverback AI</div>
+
+        <div class="sms-actions">
+          <button class="copy-btn" onclick="copyText('sms2text', this)">📋 Copy Text</button>
+          <a class="sms-btn" href="sms:?&body=Got it — that's actually a really common one and 100%25 fixable with the right setup.%0A%0AIf that was just handled automatically, what would that actually change for you?%0A%0AA) More time with my family / kids%0AB) Actually grow my business%0AC) Less stress, better sleep honestly%0AD) All three — I'm running on fumes%0A%0A— Bryan @ Silverback AI">📱 Open in Messages</a>
+        </div>
+
+        <div class="insight-box visible">
+          <div class="insight-label">// Why this question works</div>
+          <div class="insight-text">You just shifted from their <em>problem</em> to their <em>why</em>. When they pick A (family/kids) you now know exactly what to say in your close. That's the dad who misses the game. That's your hook. Don't waste it.</div>
+        </div>
+      </div>
+
+      <div class="flow-connector">
+        <div class="connector-line"></div>
+        <div class="connector-label">After they reply</div>
+        <div class="connector-line"></div>
+      </div>
+
+      <!-- TEXT 3 -->
+      <div class="sms-card">
+        <div class="sms-card-header">
+          <div class="sms-step">// Text 03 — Qualify & Close</div>
+          <div class="sms-trigger">Final qualifying step</div>
+        </div>
+
+        <div class="sms-bubble" id="sms3text">Last question I promise 😄
+
+How do you want to handle this?
+
+1) Just build it for me — I'll use it, you figure out the tech
+2) Show me how and I'll run with it
+3) Let's hop on a quick call, I have more going on
+
+Either way, I'll put together something specific for your situation. No pressure, no pitch.
+
+— Bryan @ Silverback AI</div>
+
+        <div class="sms-actions">
+          <button class="copy-btn" onclick="copyText('sms3text', this)">📋 Copy Text</button>
+          <a class="sms-btn" href="sms:?&body=Last question I promise 😄%0A%0AHow do you want to handle this?%0A%0A1) Just build it for me — I'll use it, you figure out the tech%0A2) Show me how and I'll run with it%0A3) Let's hop on a quick call, I have more going on%0A%0AEither way, I'll put together something specific for your situation. No pressure, no pitch.%0A%0A— Bryan @ Silverback AI">📱 Open in Messages</a>
+        </div>
+
+        <div class="branch-tree">
+          <div class="branch-title">// Close based on their answer</div>
+          <div class="branch-item">
+            <div class="branch-trigger">Reply 1 →<br><small style="color:#555">Done-for-you</small></div>
+            <div class="branch-response">"Perfect, that's exactly what we do. Give me 48 hours and I'll send you a custom proposal. What's your email?" → Quote $500-1500/mo retainer.</div>
+          </div>
+          <div class="branch-item">
+            <div class="branch-trigger">Reply 2 →<br><small style="color:#555">Guided setup</small></div>
+            <div class="branch-response">"Love it. I'll build the foundation and walk you through it — usually takes one 90-min session. I'll send a calendar link." → Quote $250-500 one-time.</div>
+          </div>
+          <div class="branch-item">
+            <div class="branch-trigger">Reply 3 →<br><small style="color:#555">Call</small></div>
+            <div class="branch-response">This is your highest-value lead. They have complexity. Reply immediately: "Absolutely. What's a good 20 min window this week?" → Quote by scope after call.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==============================
+       TAB 2: GUIDED FORM
+  ============================== -->
+  <div class="tab-pane" id="tab-form">
+    <div class="pane-title">Guided Intake Form</div>
+    <p class="pane-sub">Multiple choice with optional text. Every answer shapes the next question. Embed this or send as a link. Works on mobile in under 3 minutes.</p>
+
+    <!-- Progress -->
+    <div class="form-progress" id="formProgress">
+      <div class="progress-step done" id="ps1"></div>
+      <div class="progress-step" id="ps2"></div>
+      <div class="progress-step" id="ps3"></div>
+      <div class="progress-step" id="ps4"></div>
+      <div class="progress-step" id="ps5"></div>
+      <div class="progress-step" id="ps6"></div>
+      <span class="progress-label" id="progressLabel">Step 1 of 6</span>
+    </div>
+
+    <!-- Q1: What's killing you -->
+    <div class="question-card active" id="q1">
+      <div class="q-eyebrow">// Question 01 — The Problem</div>
+      <div class="q-headline">What's Eating Your Time Every Single Week?</div>
+      <div class="q-hint">Pick the one that makes you cringe most. You can add detail below.</div>
+
+      <div class="choices">
+        <button class="choice-btn" onclick="selectChoice(this, 'q1', 'Paperwork, reporting & compliance docs')">
+          <div class="choice-letter">A</div>
+          <div class="choice-content">
+            <div class="choice-title">Paperwork, Reporting & Compliance Docs</div>
+            <div class="choice-desc">Forms, reports, invoices, filings — stuff that takes hours every week and feels like zero value</div>
+          </div>
+        </button>
+        <button class="choice-btn" onclick="selectChoice(this, 'q1', 'Scheduling, follow-ups & reminders')">
+          <div class="choice-letter">B</div>
+          <div class="choice-content">
+            <div class="choice-title">Scheduling, Follow-Ups & Reminders</div>
+            <div class="choice-desc">Chasing people down, confirming appointments, remembering who needs what and when</div>
+          </div>
+        </button>
+        <button class="choice-btn" onclick="selectChoice(this, 'q1', 'Spreadsheets & manual data entry')">
+          <div class="choice-letter">C</div>
+          <div class="choice-content">
+            <div class="choice-title">Spreadsheets & Manual Data Entry</div>
+            <div class="choice-desc">Copy-pasting between systems, building reports by hand, updating the same data in 3 places</div>
+          </div>
+        </button>
+        <button class="choice-btn" onclick="selectChoice(this, 'q1', 'Customer communication & sales follow-through')">
+          <div class="choice-letter">D</div>
+          <div class="choice-content">
+            <div class="choice-title">Customer Communication & Sales Follow-Through</div>
+            <div class="choice-desc">Leads falling through cracks, inconsistent responses, no system for staying in touch</div>
+          </div>
+        </button>
+        <button class="choice-btn" onclick="selectChoice(this, 'q1', 'other'); document.getElementById('q1other').classList.add('visible')">
+          <div class="choice-letter">E</div>
+          <div class="choice-content">
+            <div class="choice-title">Something Else Is Killing Me</div>
+            <div class="choice-desc">I'll describe it below — it doesn't fit neatly into any of these</div>
+          </div>
+        </button>
+      </div>
+      <input type="text" class="other-input" id="q1other" placeholder="Describe it in one sentence..."/>
+
+      <div class="insight-box" id="q1insight">
+        <div class="insight-label">// You picked it — here's why that matters</div>
+        <div class="insight-text" id="q1insightText"></div>
+      </div>
+
+      <div class="q-nav">
+        <button class="next-btn" onclick="nextQ(1, 2)" id="next1" disabled>Next →</button>
+      </div>
+    </div>
+
+    <!-- Q2: What would change -->
+    <div class="question-card" id="q2">
+      <div class="q-eyebrow">// Question 02 — The Why</div>
+      <div class="q-headline">If That Was Just Gone — What Would You Do With That Time?</div>
+      <div class="q-hint">Be honest. This is what we're actually building toward.</div>
+
+      <div class="choices">
+        <button class="choice-btn" onclick="selectChoice(this, 'q2', 'More time with family')">
+          <div class="choice-letter">A</div>
+          <div class="choice-content">
+            <div class="choice-title">More Time With Family</div>
+            <div class="choice-desc">Games, dinners, weekends — just being present without work hanging over me</div>
+          </div>
+        </button>
+        <button class="choice-btn" onclick="selectChoice(this, 'q2', 'Actually grow the business')">
+          <div class="choice-letter">B</div>
+          <div class="choice-content">
+            <div class="choice-title">Actually Grow The Business</div>
+            <div class="choice-desc">I'm working IN it constantly. I want time to work ON it</div>
+          </div>
+        </button>
+        <button class="choice-btn" onclick="selectChoice(this, 'q2', 'Less stress and better sleep')">
+          <div class="choice-letter">C</div>
+          <div class="choice-content">
+            <div class="choice-title">Less Stress & Better Sleep</div>
+            <div class="choice-desc">The mental load is constant. I want to feel like I'm in control again</div>
+          </div>
+        </button>
+        <button class="choice-btn" onclick="selectChoice(this, 'q2', 'All three - running on fumes')">
+          <div class="choice-letter">D</div>
+          <div class="choice-content">
+            <div class="choice-title">Honestly, All Three — I'm Running On Fumes</div>
+            <div class="choice-desc">It's affecting everything. Business, family, health. Something has to change.</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="q-nav">
+        <button class="back-btn" onclick="nextQ(2, 1)">← Back</button>
+        <button class="next-btn" onclick="nextQ(2, 3)" id="next2" disabled>Next →</button>
+      </div>
+    </div>
+
+    <!-- Q3: Tech comfort -->
+    <div class="question-card" id="q3">
+      <div class="q-eyebrow">// Question 03 — Your Starting Point</div>
+      <div class="q-headline">How Comfortable Are You With Tech Tools?</div>
+      <div class="q-hint">No wrong answer. This just shapes how we build your solution.</div>
+
+      <div class="scale-row" id="techScale">
+        <button class="scale-pill" onclick="selectScale(this, '3')">1 — Barely check email</button>
+        <button class="scale-pill" onclick="selectScale(this, '3')">2 — I use some apps</button>
+        <button class="scale-pill" onclick="selectScale(this, '3')">3 — Pretty comfortable</button>
+        <button class="scale-pill" onclick="selectScale(this, '3')">4 — I use tools daily</button>
+        <button class="scale-pill" onclick="selectScale(this, '3')">5 — Already using AI</button>
+      </div>
+
+      <div class="insight-box visible">
+        <div class="insight-label">// Why we ask this</div>
+        <div class="insight-text">Your comfort level determines whether we hand you a finished product you just use, or whether we train you to run it yourself. Both are valid — they just cost and look different.</div>
+      </div>
+
+      <div class="q-nav">
+        <button class="back-btn" onclick="nextQ(3, 2)">← Back</button>
+        <button class="next-btn" onclick="nextQ(3, 4)" id="next3" disabled>Next →</button>
+      </div>
+    </div>
+
+    <!-- Q4: Walk me through it -->
+    <div class="question-card" id="q4">
+      <div class="q-eyebrow">// Question 04 — The Current Process</div>
+      <div class="q-headline">Walk Me Through What You Actually Do Right Now.</div>
+      <div class="q-hint">Step by step. Like I'm watching over your shoulder. The more specific, the better the solution.</div>
+
+      <div class="choices" style="margin-bottom:16px;">
+        <button class="choice-btn" onclick="selectChoice(this, 'q4', 'I open something manually every time (no system)')">
+          <div class="choice-letter">A</div>
+          <div class="choice-content">
+            <div class="choice-title">I Open Something Manually Every Time</div>
+            <div class="choice-desc">No system — I just do it by hand each time it comes up</div>
+          </div>
+        </button>
+        <button class="choice-btn" onclick="selectChoice(this, 'q4', 'I have a system but it still requires a lot of manual steps')">
+          <div class="choice-letter">B</div>
+          <div class="choice-content">
+            <div class="choice-title">I Have A System But It's Still Very Manual</div>
+            <div class="choice-desc">Spreadsheet, checklist, or template — but lots of steps are still on me</div>
+          </div>
+        </button>
+        <button class="choice-btn" onclick="selectChoice(this, 'q4', 'I copy-paste between multiple tools or apps')">
+          <div class="choice-letter">C</div>
+          <div class="choice-content">
+            <div class="choice-title">I Copy-Paste Between Multiple Tools</div>
+            <div class="choice-desc">Data lives in 2-3 places and I'm the glue holding them together</div>
+          </div>
+        </button>
+        <button class="choice-btn" onclick="selectChoice(this, 'q4', 'I delegate it to someone and it still doesnt get done right')">
+          <div class="choice-letter">D</div>
+          <div class="choice-content">
+            <div class="choice-title">I Delegate It And It Still Doesn't Get Done Right</div>
+            <div class="choice-desc">I've tried handing it off — but I spend more time fixing it than doing it myself</div>
+          </div>
+        </button>
+      </div>
+
+      <input type="text" class="text-input" id="q4detail" placeholder="Any extra detail? (optional — but helps us a lot)"/>
+
+      <div class="q-nav">
+        <button class="back-btn" onclick="nextQ(4, 3)">← Back</button>
+        <button class="next-btn" onclick="nextQ(4, 5)" id="next4" disabled>Next →</button>
+      </div>
+    </div>
+
+    <!-- Q5: Dream outcome -->
+    <div class="question-card" id="q5">
+      <div class="q-eyebrow">// Question 05 — The Dream</div>
+      <div class="q-headline">What Would "Fixed" Look Like To You?</div>
+      <div class="q-hint">Even if it sounds unrealistic. This is the target we build toward.</div>
+
+      <div class="choices" style="margin-bottom:16px;">
+        <button class="choice-btn" onclick="selectChoice(this, 'q5', 'It just happens automatically — I never think about it again')">
+          <div class="choice-letter">A</div>
+          <div class="choice-content">
+            <div class="choice-title">It Just Happens Automatically</div>
+            <div class="choice-desc">I want to never think about this task again. It runs in the background.</div>
+          </div>
+        </button>
+        <button class="choice-btn" onclick="selectChoice(this, 'q5', 'It takes 10 minutes instead of 2 hours')">
+          <div class="choice-letter">B</div>
+          <div class="choice-content">
+            <div class="choice-title">It Takes 10 Minutes Instead of 2 Hours</div>
+            <div class="choice-desc">I still touch it — but it's fast, easy, and stress-free</div>
+          </div>
+        </button>
+        <button class="choice-btn" onclick="selectChoice(this, 'q5', 'Someone else handles it with no errors')">
+          <div class="choice-letter">C</div>
+          <div class="choice-content">
+            <div class="choice-title">Someone (Or Something) Else Handles It</div>
+            <div class="choice-desc">I review and approve — but the work is already done for me</div>
+          </div>
+        </button>
+        <button class="choice-btn" onclick="selectChoice(this, 'q5', 'I want a dashboard that shows me everything in one place')">
+          <div class="choice-letter">D</div>
+          <div class="choice-content">
+            <div class="choice-title">One Place — Everything I Need To See</div>
+            <div class="choice-desc">Right now information is scattered everywhere. I want a single source of truth.</div>
+          </div>
+        </button>
+      </div>
+
+      <input type="text" class="text-input" id="q5detail" placeholder="Describe the dream in your own words (optional)..."/>
+
+      <div class="q-nav">
+        <button class="back-btn" onclick="nextQ(5, 4)">← Back</button>
+        <button class="next-btn" onclick="nextQ(5, 6)" id="next5" disabled>Next →</button>
+      </div>
+    </div>
+
+    <!-- Q6: Contact info -->
+    <div class="question-card" id="q6">
+      <div class="q-eyebrow">// Last Step — How We Reach You</div>
+      <div class="q-headline">Where Should We Send Your Custom Plan?</div>
+      <div class="q-hint">We'll put together something specific to what you told us — no generic pitch.</div>
+
+      <div class="contact-grid">
+        <div class="input-group">
+          <label class="input-label">First Name *</label>
+          <input type="text" class="text-input" id="fname" placeholder="Bryan" required/>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Last Name</label>
+          <input type="text" class="text-input" id="lname" placeholder="Gillis"/>
+        </div>
+      </div>
+
+      <div class="input-group" style="margin-bottom:20px;">
+        <label class="input-label">Email Address *</label>
+        <input type="email" class="text-input" id="email" placeholder="you@yourcompany.com" required/>
+      </div>
+
+      <div class="contact-grid">
+        <div class="input-group">
+          <label class="input-label">Phone (Optional)</label>
+          <input type="tel" class="text-input" id="phone" placeholder="916-555-0100"/>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Industry</label>
+          <input type="text" class="text-input" id="industry" placeholder="Construction, Legal, Real Estate..."/>
+        </div>
+      </div>
+
+      <div class="q-nav" style="margin-top:32px;">
+        <button class="back-btn" onclick="nextQ(6, 5)">← Back</button>
+        <button class="next-btn" onclick="submitForm()" id="next6">Submit →</button>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success-screen" id="formSuccess">
+      <div class="success-gorilla">🦍</div>
+      <div class="success-title">We've Got You.</div>
+      <p class="success-body">Your answers are in. We'll review everything you told us and reach out within 24 hours with a specific plan built around your actual situation — not a generic pitch.<br><br>In the meantime, go do something you actually want to do.</p>
+      <div class="success-detail">// Response within 24 hours · No spam · Silverback AI</div>
+    </div>
+
+  </div>
+
+  <!-- ==============================
+       TAB 3: INDUSTRY TEMPLATES
+  ============================== -->
+  <div class="tab-pane" id="tab-templates">
+    <div class="pane-title">Industry-Specific Openers</div>
+    <p class="pane-sub">Personalized SMS openers for specific industries. Lead with their world, not yours. Tap the copy button and customize the name.</p>
+
+    <div class="templates-grid">
+
+      <div class="template-card">
+        <div class="template-industry">// Solo Attorney / Law Firm</div>
+        <div class="template-title">Family Law & Bankruptcy</div>
+        <div class="template-pain">"They're drowning in intake forms, client follow-ups, and document prep — all manual."</div>
+        <div class="template-msg" id="t1">Hey [NAME] — quick question for an attorney friend:
+
+What's taking the most time that isn't billable?
+
+A) Client intake & onboarding paperwork
+B) Following up on missing documents
+C) Drafting repetitive letters/forms
+D) Something worse — I'll tell you
+
+— Bryan @ Silverback AI</div>
+        <button class="copy-btn" onclick="copyText('t1', this)">📋 Copy</button>
+      </div>
+
+      <div class="template-card">
+        <div class="template-industry">// Real Estate Agent / Investor</div>
+        <div class="template-title">Real Estate</div>
+        <div class="template-pain">"Too many listings, leads, and follow-ups to track manually."</div>
+        <div class="template-msg" id="t2">Hey [NAME] — working with a few agents right now on something cool.
+
+Where does most of your time go that isn't closing deals?
+
+A) Following up with leads who went cold
+B) Paperwork, disclosures & transaction docs
+C) Scheduling showings & managing calendar
+D) Something else — it's bad
+
+— Bryan @ Silverback AI</div>
+        <button class="copy-btn" onclick="copyText('t2', this)">📋 Copy</button>
+      </div>
+
+      <div class="template-card">
+        <div class="template-industry">// Sales VP / Corporate</div>
+        <div class="template-title">Corporate Sales Leadership</div>
+        <div class="template-pain">"Weekly reports, pipeline updates, and team tracking eating nights and weekends."</div>
+        <div class="template-msg" id="t3">Hey [NAME] — I know you're slammed, so quick one:
+
+What's stealing your Sunday nights?
+
+A) Building the weekly pipeline/forecast report
+B) Chasing reps for their updates
+C) Updating CRM with what should auto-update
+D) The board wants something new — again
+
+I automate exactly this stuff. Curious what yours looks like.
+
+— Bryan @ Silverback AI</div>
+        <button class="copy-btn" onclick="copyText('t3', this)">📋 Copy</button>
+      </div>
+
+      <div class="template-card">
+        <div class="template-industry">// Contractor / Trades</div>
+        <div class="template-title">Home Services & Contractors</div>
+        <div class="template-pain">"Estimates, scheduling, invoicing — all manual and chaotic."</div>
+        <div class="template-msg" id="t4">Hey [NAME] — quick question for a contractor I respect:
+
+What's taking you the most time that isn't actually doing the work?
+
+A) Writing up estimates and quotes
+B) Scheduling crews and customers
+C) Chasing invoices and following up on payments
+D) Something else is running me ragged
+
+— Bryan @ Silverback AI</div>
+        <button class="copy-btn" onclick="copyText('t4', this)">📋 Copy</button>
+      </div>
+
+      <div class="template-card">
+        <div class="template-industry">// Teacher / Educator</div>
+        <div class="template-title">School Teachers</div>
+        <div class="template-pain">"Lesson planning, parent emails, grading admin — zero free time."</div>
+        <div class="template-msg" id="t5">Hey [NAME] — I know teachers don't have 30 seconds to breathe, so fast one:
+
+What's eating your evenings and weekends most?
+
+A) Planning lessons and creating materials
+B) Parent emails and communication
+C) Grading, progress reports & paperwork
+D) All of it — it never ends
+
+There's AI tools that can cut this in half. Wondering if it's something you'd want to explore.
+
+— Bryan @ Silverback AI</div>
+        <button class="copy-btn" onclick="copyText('t5', this)">📋 Copy</button>
+      </div>
+
+      <div class="template-card">
+        <div class="template-industry">// Solopreneur / Small Business</div>
+        <div class="template-title">Solo Business Owner</div>
+        <div class="template-pain">"Wearing all the hats — there's no one to hand anything off to."</div>
+        <div class="template-msg" id="t6">Hey [NAME] — running your own thing is no joke.
+
+What's the task you keep putting off because you hate doing it?
+
+A) Bookkeeping, receipts & expense tracking
+B) Social media and content
+C) Customer follow-up and outreach
+D) Administrative stuff that's not my job
+
+I build AI systems that handle exactly this. Takes 2 sec to reply 😄
+
+— Bryan @ Silverback AI</div>
+        <button class="copy-btn" onclick="copyText('t6', this)">📋 Copy</button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Tab switching
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Copy to clipboard
+  function copyText(id, btn) {
+    const el = document.getElementById(id);
+    const text = el.innerText || el.textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const orig = btn.innerHTML;
+      btn.innerHTML = '✓ Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.innerHTML = orig;
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+
+  // Form state
+  const formAnswers = {};
+  let currentStep = 1;
+
+  function selectChoice(btn, qId, value) {
+    const parent = btn.closest('.choices');
+    parent.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    formAnswers[qId] = value;
+
+    // Enable next button
+    const nextBtn = document.getElementById('next' + qId.replace('q', ''));
+    if (nextBtn) nextBtn.disabled = false;
+
+    // Show insight for Q1
+    if (qId === 'q1') {
+      const insights = {
+        'Paperwork, reporting & compliance docs': 'Paperwork is almost always 80%+ automatable. We can usually turn a 3-hour weekly task into a 5-minute review.',
+        'Scheduling, follow-ups & reminders': 'Scheduling automation is one of the fastest wins — typically deployable in under a week with tools you may already have.',
+        'Spreadsheets & manual data entry': 'Data entry is what AI was literally built to eliminate. This is our specialty.',
+        'Customer communication & sales follow-through': 'A good AI system can follow up with 500 leads the same way you would with 5. This is where revenue gets found.',
+        'other': 'The "something else" people are often our best fits — unique problems lead to proprietary solutions nobody else has.'
+      };
+      const box = document.getElementById('q1insight');
+      const text = document.getElementById('q1insightText');
+      text.textContent = insights[value] || insights['other'];
+      box.classList.add('visible');
+    }
+  }
+
+  function selectScale(btn, qId) {
+    const parent = btn.closest('.scale-row');
+    parent.querySelectorAll('.scale-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    formAnswers['q' + qId] = btn.textContent;
+    document.getElementById('next' + qId).disabled = false;
+  }
+
+  function nextQ(from, to) {
+    if (to > from) {
+      // Moving forward — validate
+      if (from <= 5 && !formAnswers['q' + from] && from !== 6) {
+        // Allow passing Q6 without check here
+      }
+    }
+
+    document.getElementById('q' + from).classList.remove('active');
+
+    if (to > 6) {
+      submitForm();
+      return;
+    }
+
+    document.getElementById('q' + to).classList.add('active');
+    currentStep = to;
+    updateProgress(to);
+  }
+
+  function updateProgress(step) {
+    for (let i = 1; i <= 6; i++) {
+      const ps = document.getElementById('ps' + i);
+      ps.classList.remove('done', 'current');
+      if (i < step) ps.classList.add('done');
+      else if (i === step) ps.classList.add('current');
+    }
+    document.getElementById('progressLabel').textContent = 'Step ' + step + ' of 6';
+  }
+
+  function submitForm() {
+    document.querySelectorAll('.question-card').forEach(q => q.style.display = 'none');
+    document.getElementById('formProgress').style.display = 'none';
+    document.getElementById('formSuccess').classList.add('visible');
+  }
+</script>
+
+</body>
+</html>

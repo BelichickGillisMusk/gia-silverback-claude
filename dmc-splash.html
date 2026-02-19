@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DMC Properties — Powered by Silverback AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green:   #0a7a45;
+  --green-lt:#1aad64;
+  --orange:  #c84c00;
+  --orange-lt:#e86520;
+  --black:   #0d110d;
+  --white:   #f7f9f5;
+  --dim:     rgba(247,249,245,0.5);
+  --border:  rgba(247,249,245,0.12);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{height:100%;}
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:'Manrope',sans-serif;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  position:relative;
+}
+
+/* ── BACKGROUND ── */
+.bg-mesh{
+  position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 20%, rgba(10,122,69,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 80%, rgba(200,76,0,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(26,173,100,0.06) 0%, transparent 70%);
+}
+.bg-grid{
+  position:fixed;inset:0;z-index:0;
+  background-image:
+    linear-gradient(rgba(247,249,245,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(247,249,245,0.025) 1px, transparent 1px);
+  background-size:60px 60px;
+}
+.bg-vignette{
+  position:fixed;inset:0;z-index:0;
+  background:radial-gradient(ellipse 100% 100% at 50% 50%, transparent 40%, rgba(13,17,13,0.85) 100%);
+}
+
+/* ── IRISH FLAG ACCENT ── */
+.flag-bar{
+  position:fixed;top:0;left:0;right:0;height:3px;z-index:100;
+  background:linear-gradient(90deg,
+    var(--green-lt) 0%, var(--green-lt) 33%,
+    #f7f9f5 33%, #f7f9f5 66%,
+    var(--orange-lt) 66%, var(--orange-lt) 100%
+  );
+}
+
+/* ── MAIN CARD ── */
+.card{
+  position:relative;z-index:10;
+  display:flex;flex-direction:column;align-items:center;
+  max-width:560px;width:90%;
+  padding:64px 56px;
+  text-align:center;
+  background:rgba(247,249,245,0.03);
+  border:1px solid var(--border);
+  border-radius:4px;
+  backdrop-filter:blur(20px);
+  box-shadow:
+    0 0 0 1px rgba(247,249,245,0.05),
+    0 40px 100px rgba(0,0,0,0.6),
+    0 0 80px rgba(10,122,69,0.08);
+  animation: fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(28px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ── LOGO MARK ── */
+.logomark{
+  display:flex;align-items:center;gap:5px;
+  margin-bottom:40px;
+  animation: fadeUp 0.9s 0.1s cubic-bezier(0.16,1,0.3,1) both;
+}
+.lm-stripe{width:4px;height:28px;border-radius:2px;}
+.lm-stripe.g{background:var(--green-lt);}
+.lm-stripe.w{background:rgba(247,249,245,0.4);}
+.lm-stripe.o{background:var(--orange-lt);box-shadow:0 0 8px rgba(232,101,32,0.5);}
+.lm-text{
+  font-family:'DM Mono',monospace;
+  font-size:11px;font-weight:500;
+  letter-spacing:4px;text-transform:uppercase;
+  color:var(--dim);margin-left:8px;
+}
+
+/* ── INITIALS ── */
+.initials{
+  font-family:'Cormorant Garamond',serif;
+  font-size:96px;font-weight:700;
+  line-height:1;
+  letter-spacing:-2px;
+  color:var(--white);
+  margin-bottom:6px;
+  animation: fadeUp 0.9s 0.15s cubic-bezier(0.16,1,0.3,1) both;
+  background:linear-gradient(160deg,#ffffff 0%,rgba(247,249,245,0.7) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.full-name{
+  font-family:'DM Mono',monospace;
+  font-size:11px;font-weight:500;
+  letter-spacing:4px;text-transform:uppercase;
+  color:var(--dim);
+  margin-bottom:40px;
+  animation: fadeUp 0.9s 0.2s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+/* ── DIVIDER ── */
+.divider{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--border),rgba(10,122,69,0.3),var(--border),transparent);
+  margin-bottom:40px;
+  animation: fadeUp 0.9s 0.25s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+/* ── DESCRIPTOR ── */
+.descriptor{
+  font-size:17px;font-weight:600;line-height:1.7;
+  color:rgba(247,249,245,0.75);
+  margin-bottom:44px;
+  animation: fadeUp 0.9s 0.3s cubic-bezier(0.16,1,0.3,1) both;
+}
+.descriptor strong{color:var(--white);font-weight:800;}
+
+/* ── ENTER BUTTON ── */
+.enter-btn{
+  display:inline-flex;align-items:center;gap:12px;
+  font-family:'Manrope',sans-serif;
+  font-size:14px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;
+  text-decoration:none;
+  color:#fff;
+  padding:18px 40px;
+  background:linear-gradient(135deg, var(--green-lt) 0%, var(--green) 50%, #065530 100%);
+  border-radius:3px;
+  box-shadow:0 8px 32px rgba(10,122,69,0.35), inset 0 1px 0 rgba(255,255,255,0.15);
+  transition:all 0.3s cubic-bezier(0.16,1,0.3,1);
+  position:relative;overflow:hidden;
+  animation: fadeUp 0.9s 0.38s cubic-bezier(0.16,1,0.3,1) both;
+}
+.enter-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.1) 0%,transparent 60%);
+  pointer-events:none;
+}
+.enter-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 44px rgba(10,122,69,0.5), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.enter-btn:active{transform:translateY(-1px);}
+.btn-arrow{
+  font-size:18px;
+  transition:transform 0.3s ease;
+}
+.enter-btn:hover .btn-arrow{transform:translateX(5px);}
+
+/* ── STATS STRIP ── */
+.stats{
+  display:flex;gap:0;margin-top:36px;width:100%;
+  border:1px solid var(--border);border-radius:3px;overflow:hidden;
+  animation: fadeUp 0.9s 0.45s cubic-bezier(0.16,1,0.3,1) both;
+}
+.stat{
+  flex:1;padding:14px 10px;text-align:center;
+  border-right:1px solid var(--border);
+  background:rgba(247,249,245,0.02);
+  transition:background 0.2s;
+}
+.stat:last-child{border-right:none;}
+.stat:hover{background:rgba(10,122,69,0.08);}
+.stat-val{
+  font-family:'DM Mono',monospace;
+  font-size:18px;font-weight:700;
+  color:var(--white);
+  display:block;margin-bottom:4px;
+}
+.stat-val.green{color:var(--green-lt);}
+.stat-val.orange{color:var(--orange-lt);}
+.stat-label{
+  font-family:'DM Mono',monospace;
+  font-size:9px;font-weight:500;
+  letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--dim);
+}
+
+/* ── FOOTER BADGE ── */
+.footer-badge{
+  position:fixed;bottom:28px;z-index:10;
+  display:flex;align-items:center;gap:8px;
+  font-family:'DM Mono',monospace;
+  font-size:10px;font-weight:500;
+  letter-spacing:2px;text-transform:uppercase;
+  color:rgba(247,249,245,0.25);
+  animation: fadeUp 0.9s 0.6s cubic-bezier(0.16,1,0.3,1) both;
+  text-decoration:none;
+  transition:color 0.2s;
+}
+.footer-badge:hover{color:rgba(247,249,245,0.5);}
+.footer-badge-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--green-lt);
+  box-shadow:0 0 8px var(--green-lt);
+  animation:pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{opacity:1;box-shadow:0 0 8px var(--green-lt);}
+  50%{opacity:0.4;box-shadow:0 0 3px var(--green-lt);}
+}
+</style>
+</head>
+<body>
+
+<div class="flag-bar"></div>
+<div class="bg-mesh"></div>
+<div class="bg-grid"></div>
+<div class="bg-vignette"></div>
+
+<div class="card">
+
+  <div class="logomark">
+    <div class="lm-stripe g"></div>
+    <div class="lm-stripe w"></div>
+    <div class="lm-stripe o"></div>
+    <span class="lm-text">Properties Dashboard</span>
+  </div>
+
+  <div class="initials">DMC</div>
+  <div class="full-name">Dave Cowan · West Region</div>
+
+  <div class="divider"></div>
+
+  <div class="descriptor">
+    Your full <strong>rent roll, lease viewer, and market intel</strong> — 
+    42 units across Oakland &amp; San Francisco, 
+    CA legal notices generated in one click.
+  </div>
+
+  <a href="dmc/index.html" class="enter-btn">
+    Open Dashboard
+    <span class="btn-arrow">→</span>
+  </a>
+
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-val green">42</span>
+      <span class="stat-label">Units</span>
+    </div>
+    <div class="stat">
+      <span class="stat-val">3</span>
+      <span class="stat-label">Properties</span>
+    </div>
+    <div class="stat">
+      <span class="stat-val green">$95,870</span>
+      <span class="stat-label">Monthly Roll</span>
+    </div>
+    <div class="stat">
+      <span class="stat-val orange">9</span>
+      <span class="stat-label">Needs Action</span>
+    </div>
+  </div>
+
+</div>
+
+<a href="https://silverbackai.agency" target="_blank" class="footer-badge">
+  <span class="footer-badge-dot"></span>
+  Powered by Silverback AI Agency
+</a>
+
+</body>
+</html>

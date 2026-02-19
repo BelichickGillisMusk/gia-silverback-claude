@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silverback AI — What Keeps You Up At Night?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080808;--s1:#0f0f0f;--s2:#141414;--s3:#1c1c1c;
+  --b1:rgba(200,200,200,.06);--b2:rgba(200,200,200,.12);--b3:rgba(200,200,200,.2);
+  --txt:#f0f0f0;--dim:#555;--dimmer:#2e2e2e;--w:#f8f8f8;
+  --sl:#e8e8e8;--sm:#a8a8a8;--sd:#686868;--sdp:#3a3a3a;
+  --grad:linear-gradient(135deg,#fff 0%,#a0a0a0 35%,#d8d8d8 60%,#787878 100%);
+  --grad2:linear-gradient(135deg,#c8c8c8 0%,#787878 40%,#b0b0b0 65%,#505050 100%);
+  --mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;--bb:'Bebas Neue',sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--txt);font-family:var(--sans);overflow-x:hidden;}
+body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(200,200,200,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(200,200,200,.018) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 60px;position:sticky;top:0;z-index:100;background:rgba(8,8,8,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--b1);}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.lhex{width:34px;height:34px;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 0 16px rgba(200,200,200,.14);}
+.ltxt{font-family:var(--bb);font-size:22px;letter-spacing:4px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.nr{display:flex;align-items:center;gap:6px;}
+.na{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;text-decoration:none;padding:7px 14px;transition:color .2s;}
+.na:hover{color:var(--sm);}
+.nb{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;padding:10px 22px;background:var(--grad);color:#080808;font-weight:500;transition:all .3s;box-shadow:0 0 14px rgba(200,200,200,.1);}
+.nb:hover{box-shadow:0 0 26px rgba(200,200,200,.24);transform:translateY(-1px);}
+
+/* HERO */
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:80px 60px 56px;position:relative;overflow:hidden;}
+.g1{position:absolute;top:-100px;right:-100px;width:600px;height:600px;background:radial-gradient(circle,rgba(170,170,170,.07) 0%,transparent 62%);pointer-events:none;z-index:1;animation:breathe 7s ease-in-out infinite;}
+.g2{position:absolute;bottom:-60px;left:-60px;width:400px;height:400px;background:radial-gradient(circle,rgba(100,100,100,.05) 0%,transparent 62%);pointer-events:none;z-index:1;}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.06);opacity:1}}
+.hi{position:relative;z-index:5;max-width:900px;}
+.ey{font-family:var(--mono);font-size:11px;letter-spacing:4px;color:var(--sd);text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:12px;opacity:0;animation:up .8s ease .2s forwards;}
+.ey::before{content:'';width:28px;height:1px;background:var(--sdp);display:block;}
+.h1{font-family:var(--bb);font-size:clamp(70px,11vw,150px);line-height:.9;letter-spacing:2px;color:var(--w);opacity:0;animation:up .8s ease .4s forwards;}
+.h1 em{font-style:normal;display:block;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hs{font-size:17px;font-weight:300;color:var(--dim);margin-top:28px;max-width:540px;line-height:1.85;opacity:0;animation:up .8s ease .6s forwards;}
+.hs strong{color:var(--sm);font-weight:400;}
+.hb{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap;opacity:0;animation:up .8s ease .8s forwards;}
+.bp{display:inline-flex;align-items:center;gap:10px;background:var(--grad);color:#080808;font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:16px 32px;text-decoration:none;font-weight:500;transition:all .3s;box-shadow:0 0 18px rgba(200,200,200,.1);}
+.bp:hover{box-shadow:0 0 32px rgba(200,200,200,.26);transform:translateY(-2px);}
+.bs{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--sm);font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:16px 32px;text-decoration:none;border:1px solid var(--b2);transition:all .3s;}
+.bs:hover{border-color:var(--sd);background:rgba(200,200,200,.03);}
+.hst{display:flex;gap:44px;margin-top:52px;padding-top:26px;border-top:1px solid var(--b1);flex-wrap:wrap;opacity:0;animation:up .8s ease 1s forwards;}
+.stn{font-family:var(--bb);font-size:30px;background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.stl{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--dimmer);text-transform:uppercase;margin-top:3px;}
+
+/* TICKER */
+.ticker{background:var(--grad);padding:16px 0;overflow:hidden;}
+.ti2{display:flex;white-space:nowrap;animation:scroll 28s linear infinite;}
+.tk{font-family:var(--bb);font-size:17px;letter-spacing:4px;color:#080808;flex-shrink:0;padding:0 32px;display:flex;align-items:center;gap:18px;border-right:1px solid rgba(0,0,0,.12);}
+.tk::after{content:'◆';font-size:7px;opacity:.25;}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTION HEAD */
+.sh{padding:80px 60px 0;position:relative;z-index:5;}
+.se{font-family:var(--mono);font-size:10px;letter-spacing:4px;color:var(--sd);text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:12px;}
+.se::before{content:'';width:22px;height:1px;background:var(--sdp);display:block;}
+.st{font-family:var(--bb);font-size:clamp(38px,5vw,62px);line-height:1;letter-spacing:2px;color:var(--w);margin-bottom:0;}
+.st span{display:block;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+/* PRODUCT CARDS */
+.prods{margin-top:40px;display:flex;flex-direction:column;gap:2px;background:var(--b1);}
+.pc{background:var(--s1);display:grid;grid-template-columns:1fr 1fr;min-height:460px;position:relative;overflow:hidden;transition:background .3s;}
+.pc:hover{background:var(--s2);}
+.pc.flip{direction:rtl;}
+.pc.flip>*{direction:ltr;}
+.pc::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--grad);transform:scaleX(0);transition:transform .5s;transform-origin:left;}
+.pc:hover::before{transform:scaleX(1);}
+
+/* VISUAL PANE */
+.pv{position:relative;overflow:hidden;background:var(--bg);border-right:1px solid var(--b1);display:flex;align-items:center;justify-content:center;padding:36px;}
+.pc.flip .pv{border-right:none;border-left:1px solid var(--b1);}
+
+/* INFO PANE */
+.pi{padding:48px 52px;display:flex;flex-direction:column;justify-content:center;}
+.ptag{font-family:var(--mono);font-size:9px;letter-spacing:3px;color:var(--sd);text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.ps{font-family:var(--mono);font-size:8px;padding:3px 8px;letter-spacing:2px;text-transform:uppercase;}
+.ps-live{background:rgba(200,200,200,.06);color:var(--sm);border:1px solid var(--b2);}
+.ps-demo{background:rgba(80,80,80,.2);color:var(--sd);border:1px solid var(--b1);}
+.ps-dev{background:rgba(40,40,40,.3);color:var(--dimmer);border:1px solid var(--b1);}
+.ptt{font-family:var(--bb);font-size:46px;letter-spacing:2px;color:var(--w);margin:10px 0 8px;line-height:1;}
+.pd{font-size:13px;color:var(--dim);font-weight:300;line-height:1.8;margin-bottom:24px;max-width:420px;}
+.pbs{display:flex;flex-direction:column;gap:11px;margin-bottom:28px;}
+.pb{display:flex;align-items:flex-start;gap:12px;}
+.pbi{font-size:14px;flex-shrink:0;margin-top:1px;}
+.pbt strong{color:var(--sl);font-weight:500;display:block;font-size:13px;margin-bottom:2px;}
+.pbt span{color:var(--dim);font-size:12px;font-weight:300;}
+.plnks{display:flex;gap:10px;flex-wrap:wrap;}
+.pl{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:2px;color:#080808;text-transform:uppercase;text-decoration:none;padding:11px 22px;background:var(--grad);transition:all .3s;box-shadow:0 0 10px rgba(200,200,200,.08);}
+.pl:hover{box-shadow:0 0 22px rgba(200,200,200,.22);transform:translateY(-1px);}
+.plg{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--sm);text-transform:uppercase;text-decoration:none;padding:11px 22px;border:1px solid var(--b2);transition:all .3s;}
+.plg:hover{border-color:var(--sd);background:rgba(200,200,200,.03);}
+
+/* MOCK UIs */
+.mock{font-family:var(--mono);overflow:hidden;width:100%;max-width:340px;}
+.mbar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid;}
+.mdot{width:8px;height:8px;border-radius:50%;}
+
+/* RE mock */
+.re{background:#0a0a0a;border:1px solid #1e1e1e;}
+.re .mbar{background:#111;border-color:#1a1a1a;}
+.re-title-m{font-size:9px;color:#444;letter-spacing:2px;text-transform:uppercase;margin:0 auto;}
+.re-body{padding:14px;}
+.re-sg{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px;}
+.re-s{background:#111;border:1px solid #1a1a1a;padding:9px 11px;}
+.re-sn{font-size:15px;font-weight:500;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.re-sl{font-size:7px;color:#444;text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
+.re-bar{background:#0d0d0d;border:1px solid #1a1a1a;padding:9px 11px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;}
+.re-addr{font-size:10px;color:#888;}
+.re-sub{font-size:8px;color:#444;margin-top:2px;}
+.re-pr{font-size:11px;color:#a0a0a0;font-weight:500;}
+.re-bx{font-size:7px;padding:2px 6px;background:rgba(160,160,160,.08);color:#606060;border:1px solid #1e1e1e;}
+.re-srch{background:#0d0d0d;border:1px solid #1a1a1a;padding:7px 11px;font-size:8px;color:#383838;letter-spacing:1px;margin-bottom:8px;}
+
+/* PC mock */
+.pcm{background:#060809;border:1px solid #151d1a;}
+.pcm .mbar{background:#0d1117;border-color:#161b22;}
+.pcm-logo{font-size:13px;font-weight:600;color:#e6edf3;letter-spacing:-1px;}
+.pcm-logo em{font-style:normal;color:#3fb950;}
+.pcm-live{font-size:8px;color:#3fb950;letter-spacing:2px;margin-left:auto;}
+.pcm-alert{background:rgba(210,153,34,.08);border-left:2px solid #d29922;padding:7px 10px;font-size:9px;color:#d29922;margin:10px;letter-spacing:.5px;}
+.pcm-row{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-bottom:1px solid #0d1117;font-size:9px;}
+.pcm-nm{color:#8b949e;}
+.pcm-sy{color:#58a6ff;font-weight:600;}
+.pcm-b{color:#3fb950;font-size:8px;font-weight:600;}
+.pcm-s{color:#f85149;font-size:8px;font-weight:600;}
+.pcm-am{color:#8b949e;font-size:8px;}
+
+/* LAW mock */
+.lw{background:#0a0a0a;border:1px solid #1e1e1e;}
+.lw .mbar{background:#0f0f0f;border-color:#1a1a1a;}
+.lw-title{font-size:9px;color:#484848;letter-spacing:2px;text-transform:uppercase;}
+.lw-prog{font-size:8px;color:#585858;}
+.lw-pbar{height:2px;background:#141414;margin:0 12px;}
+.lw-pfill{height:100%;background:var(--grad);width:60%;}
+.lw-q{padding:14px 12px;}
+.lw-ql{font-size:8px;color:#585858;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+.lw-qt{font-size:11px;color:#909090;margin-bottom:10px;line-height:1.4;}
+.lw-opt{padding:7px 10px;border:1px solid #1a1a1a;font-size:9px;color:#585858;margin-bottom:5px;display:flex;align-items:center;gap:8px;}
+.lw-opt.on{border-color:#2e2e2e;color:#909090;background:rgba(200,200,200,.04);}
+.lw-opta{font-size:11px;color:#585858;}
+.lw-foot{padding:0 12px 12px;display:flex;justify-content:space-between;}
+.lw-fl{font-size:7px;color:#282828;letter-spacing:1px;}
+.lw-fr{font-size:7px;color:#484848;}
+
+/* FLOORING mock */
+.fl{background:#0a0a0a;border:1px solid #1e1e1e;}
+.fl .mbar{background:#0f0f0f;border-color:#1a1a1a;justify-content:space-between;}
+.fl-title{font-size:9px;color:#484848;letter-spacing:2px;text-transform:uppercase;}
+.fl-lang{font-size:8px;color:#585858;padding:3px 8px;border:1px solid #1e1e1e;}
+.fl-bd{padding:12px;}
+.fl-proj{font-size:8px;color:#3a3a3a;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;}
+.fl-rm{background:#0d0d0d;border:1px solid #1a1a1a;padding:9px 11px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;}
+.fl-rn{font-size:10px;color:#808080;}
+.fl-rm2{font-size:7px;color:#424242;margin-top:2px;}
+.fl-sq{font-size:11px;color:#989898;font-weight:500;}
+.fl-tot{background:rgba(200,200,200,.04);border:1px solid #222;padding:11px 13px;display:flex;justify-content:space-between;align-items:center;margin-top:4px;}
+.fl-tl{font-size:8px;color:#484848;text-transform:uppercase;letter-spacing:1px;}
+.fl-tv{font-size:18px;font-weight:600;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+/* BATH mock */
+.bt{background:#0a0a0a;border:1px solid #1e1e1e;}
+.bt .mbar{background:#0f0f0f;border-color:#1a1a1a;}
+.bt-title{font-size:9px;color:#484848;letter-spacing:2px;text-transform:uppercase;}
+.bt-bd{padding:13px;}
+.bt-scope{font-size:8px;color:#3a3a3a;letter-spacing:2px;text-transform:uppercase;margin-bottom:9px;}
+.bt-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #111;}
+.bt-item{font-size:10px;color:#606060;}
+.bt-est{font-size:10px;color:#888;font-weight:500;}
+.bt-tot{padding:11px 0;display:flex;justify-content:space-between;align-items:center;}
+.bt-tl{font-size:8px;color:#484848;text-transform:uppercase;letter-spacing:1px;}
+.bt-tv{font-size:19px;font-weight:600;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.bt-note{font-size:7px;color:#282828;text-align:right;margin-top:2px;}
+
+/* INDUSTRIES */
+.ind{padding:80px 60px;position:relative;z-index:5;background:var(--s1);}
+.ig{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--b1);margin-top:40px;}
+.ic{background:var(--bg);padding:26px 22px;transition:background .25s;position:relative;overflow:hidden;}
+.ic:hover{background:var(--s2);}
+.ic::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--grad);transform:scaleX(0);transition:transform .4s;transform-origin:left;}
+.ic:hover::after{transform:scaleX(1);}
+.ic-ico{font-size:26px;margin-bottom:11px;}
+.ic-nm{font-family:var(--bb);font-size:19px;letter-spacing:1px;color:var(--w);margin-bottom:7px;}
+.ic-ds{font-size:12px;color:var(--dim);font-weight:300;line-height:1.7;}
+.ic-ft{font-family:var(--mono);font-size:8px;color:var(--sd);letter-spacing:1px;margin-top:9px;text-transform:uppercase;}
+
+/* INTAKE */
+.intake{padding:80px 60px;position:relative;z-index:5;}
+.ig2{display:grid;grid-template-columns:1fr 1.2fr;gap:72px;align-items:start;}
+.il h2{font-family:var(--bb);font-size:clamp(40px,5vw,66px);line-height:.95;letter-spacing:2px;color:var(--w);margin-bottom:16px;}
+.il h2 span{display:block;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.il p{font-size:14px;color:var(--dim);font-weight:300;line-height:1.85;margin-bottom:24px;}
+.ck{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sd);margin-bottom:10px;}
+.ckb{width:18px;height:18px;border:1px solid var(--sdp);background:rgba(200,200,200,.04);display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0;color:var(--sm);}
+form{display:flex;flex-direction:column;gap:14px;}
+.fq{border:1px solid var(--b1);padding:20px 24px;background:rgba(0,0,0,.3);transition:border-color .3s;}
+.fq:focus-within{border-color:var(--sdp);}
+.fqn{font-family:var(--mono);font-size:9px;letter-spacing:3px;color:var(--sd);text-transform:uppercase;margin-bottom:5px;}
+.fql{font-size:14px;font-weight:500;color:var(--w);margin-bottom:12px;line-height:1.5;}
+.chs{display:flex;flex-direction:column;gap:6px;}
+.ch{display:flex;align-items:flex-start;gap:12px;background:transparent;border:1px solid var(--b1);padding:11px 14px;cursor:pointer;text-align:left;transition:all .18s;width:100%;color:var(--txt);}
+.ch:hover{border-color:var(--sdp);background:rgba(200,200,200,.03);}
+.ch.on{border-color:var(--sd);background:rgba(200,200,200,.05);}
+.cha{font-family:var(--bb);font-size:17px;min-width:18px;line-height:1.2;background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.cht{font-size:13px;font-weight:500;color:var(--w);}
+.chd{font-size:11px;color:var(--dim);font-weight:300;margin-top:2px;}
+.ti{width:100%;background:transparent;border:none;border-bottom:1px solid var(--b2);color:var(--w);font-family:var(--sans);font-size:14px;font-weight:300;padding:9px 0;outline:none;transition:border-color .3s;}
+.ti:focus{border-bottom-color:var(--sd);}
+.ti::placeholder{color:var(--dimmer);}
+.ta{width:100%;background:transparent;border:none;border-bottom:1px solid var(--b2);color:var(--w);font-family:var(--sans);font-size:14px;font-weight:300;padding:9px 0;outline:none;resize:none;height:60px;margin-top:8px;transition:border-color .3s;}
+.ta:focus{border-bottom-color:var(--sd);}
+.ta::placeholder{color:var(--dimmer);}
+.subbtn{background:var(--grad);color:#080808;border:none;padding:18px;font-family:var(--bb);font-size:20px;letter-spacing:3px;cursor:pointer;width:100%;transition:all .3s;margin-top:4px;box-shadow:0 0 18px rgba(200,200,200,.08);}
+.subbtn:hover{box-shadow:0 0 32px rgba(200,200,200,.22);transform:translateY(-1px);}
+.fnote{font-family:var(--mono);font-size:9px;color:var(--dimmer);text-align:center;letter-spacing:1px;}
+.sbox{display:none;text-align:center;padding:52px 28px;border:1px solid var(--b2);background:rgba(200,200,200,.02);}
+.sbox.on{display:block;}
+.sbox h3{font-family:var(--bb);font-size:40px;letter-spacing:2px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:16px 0 12px;}
+.sbox p{font-size:14px;color:var(--dim);line-height:1.85;}
+
+footer{padding:38px 60px;border-top:1px solid var(--b1);display:flex;justify-content:space-between;align-items:center;position:relative;z-index:5;flex-wrap:wrap;gap:18px;}
+.fl2{display:flex;align-items:center;gap:10px;}
+.flt{font-family:var(--bb);font-size:18px;letter-spacing:4px;background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.fls{font-family:var(--mono);font-size:9px;color:var(--dimmer);margin-top:3px;letter-spacing:1px;}
+.fcp{font-family:var(--mono);font-size:9px;color:var(--dimmer);text-align:right;line-height:1.8;text-transform:uppercase;letter-spacing:1px;}
+
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:1000px){
+  .pc,.pc.flip{grid-template-columns:1fr;direction:ltr;}
+  .pv{min-height:280px;border-right:none!important;border-left:none!important;border-bottom:1px solid var(--b1);}
+  .ig{grid-template-columns:repeat(2,1fr);}
+  .ig2{grid-template-columns:1fr;gap:40px;}
+}
+@media(max-width:700px){
+  nav,.hero,.sh,.ind,.intake,footer{padding-left:18px;padding-right:18px;}
+  .pi{padding:28px 18px;}
+  .ig{grid-template-columns:1fr 1fr;}
+  .nr .na{display:none;}
+  footer{flex-direction:column;align-items:flex-start;}
+  .fcp{text-align:left;}
+  .hst{gap:22px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">
+    <div class="lhex">🦍</div>
+    <span class="ltxt">SILVERBACK AI</span>
+  </a>
+  <div class="nr">
+    <a href="#products" class="na">Products</a>
+    <a href="#industries" class="na">Industries</a>
+    <a href="#intake" class="na">Contact</a>
+    <a href="#intake" class="nb">Free Discovery →</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="g1"></div><div class="g2"></div>
+  <div class="hi">
+    <div class="ey">AI Automation Agency · Any Industry · Any Business</div>
+    <h1 class="h1">What Keeps<br>You Up<br><em>At Night?</em></h1>
+    <p class="hs">We find what's stealing your time, your energy, and your evenings — then <strong>build AI that makes it disappear</strong>.</p>
+    <div class="hb">
+      <a href="#intake" class="bp">Tell Us Your Problem →</a>
+      <a href="#products" class="bs">See Our Work</a>
+    </div>
+    <div class="hst">
+      <div><div class="stn">24H</div><div class="stl">Response</div></div>
+      <div><div class="stn">FREE</div><div class="stl">Discovery</div></div>
+      <div><div class="stn">100%</div><div class="stl">Custom Built</div></div>
+      <div><div class="stn">∞</div><div class="stl">Industries</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker"><div class="ti2">
+  <div class="tk">What Keeps You Up At Night</div><div class="tk">We Have The Solution</div>
+  <div class="tk">Real Estate</div><div class="tk">Law Firms</div><div class="tk">Flooring</div>
+  <div class="tk">Congressional Trades</div><div class="tk">Home Remodeling</div><div class="tk">Any Industry</div><div class="tk">Deployed Fast</div>
+  <div class="tk">What Keeps You Up At Night</div><div class="tk">We Have The Solution</div>
+  <div class="tk">Real Estate</div><div class="tk">Law Firms</div><div class="tk">Flooring</div>
+  <div class="tk">Congressional Trades</div><div class="tk">Home Remodeling</div><div class="tk">Any Industry</div><div class="tk">Deployed Fast</div>
+</div></div>
+
+<div class="sh" id="products">
+  <div class="se">What We Build</div>
+  <h2 class="st">Real Products.<br><span>Real Results.</span></h2>
+</div>
+
+<div class="prods">
+
+  <!-- REAL ESTATE -->
+  <div class="pc">
+    <div class="pv">
+      <div class="mock re">
+        <div class="mbar"><div class="mdot" style="background:#f85149"></div><div class="mdot" style="background:#d29922;margin-left:3px"></div><div class="mdot" style="background:#3fb950;margin-left:3px"></div><div class="re-title-m">Real Estate Intelligence</div></div>
+        <div class="re-body">
+          <div class="re-srch">🔍 &nbsp;Search city, ZIP, or property type...</div>
+          <div class="re-sg">
+            <div class="re-s"><div class="re-sn">247</div><div class="re-sl">Active Listings</div></div>
+            <div class="re-s"><div class="re-sn">$1.2M</div><div class="re-sl">Avg Price</div></div>
+            <div class="re-s"><div class="re-sn">18%</div><div class="re-sl">Tax Savings</div></div>
+            <div class="re-s"><div class="re-sn">12</div><div class="re-sl">Markets</div></div>
+          </div>
+          <div class="re-bar"><div><div class="re-addr">4821 Oakridge Dr, Sacramento</div><div class="re-sub">Prop tax: $8,240/yr · 1031 eligible</div></div><div><div class="re-pr">$849K</div><div class="re-bx">HOT</div></div></div>
+          <div class="re-bar"><div><div class="re-addr">112 Harbor Ct, Stockton</div><div class="re-sub">Cash flow +$680/mo · Below market</div></div><div><div class="re-pr">$415K</div><div class="re-bx">DEAL</div></div></div>
+          <div class="re-bar"><div><div class="re-addr">3390 Vista Blvd, Elk Grove</div><div class="re-sub">Prop tax: $6,320/yr · Price drop 5%</div></div><div><div class="re-pr">$628K</div><div class="re-bx">NEW</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="pi">
+      <div class="ptag">Real Estate Intelligence <span class="ps ps-live">Live Demo</span></div>
+      <div class="ptt">Real Estate<br>Module</div>
+      <p class="pd">An investor intelligence dashboard tracking listings, tax exposure, cash flow, and market signals across any city you want to target.</p>
+      <div class="pbs">
+        <div class="pb"><div class="pbi">💰</div><div class="pbt"><strong>Automatic Tax Estimates</strong><span>Property tax, 1031 eligibility, depreciation flags on every listing — no more manual lookups</span></div></div>
+        <div class="pb"><div class="pbi">🗺️</div><div class="pbt"><strong>Custom City Targeting</strong><span>Add any market — Sacramento, Stockton, Elk Grove, Bay Area. Your dashboard, your territory.</span></div></div>
+        <div class="pb"><div class="pbi">📊</div><div class="pbt"><strong>Cash Flow Calculator</strong><span>Rent estimate vs. mortgage vs. expenses. Know your number before you make an offer.</span></div></div>
+        <div class="pb"><div class="pbi">⚡</div><div class="pbt"><strong>Hot Deal Alerts</strong><span>Notified when a below-market listing hits your ZIP before anyone else sees it</span></div></div>
+      </div>
+      <div class="plnks"><a href="#intake" class="pl">Get This Built →</a></div>
+    </div>
+  </div>
+
+  <!-- Pc CONGRESSIONAL -->
+  <div class="pc flip">
+    <div class="pv" style="background:#060809;">
+      <div class="mock pcm">
+        <div class="mbar" style="background:#0d1117;border-color:#161b22;"><span class="pcm-logo">P<em>c</em></span><span class="pcm-live">● LIVE</span></div>
+        <div class="pcm-alert">⚡ CLUSTER: 9 members bought NVDA this week — AI bill vote pending</div>
+        <div class="pcm-row"><span class="pcm-nm">Pelosi, N.</span><span class="pcm-sy">NVDA</span><span class="pcm-b">▲ BUY</span><span class="pcm-am">$500K–$1M</span></div>
+        <div class="pcm-row"><span class="pcm-nm">Crenshaw, D.</span><span class="pcm-sy">LMT</span><span class="pcm-b">▲ BUY</span><span class="pcm-am">$250K–$500K</span></div>
+        <div class="pcm-row"><span class="pcm-nm">Tuberville, T.</span><span class="pcm-sy">CVX</span><span class="pcm-s">▼ SELL</span><span class="pcm-am">$100K–$250K</span></div>
+        <div class="pcm-row"><span class="pcm-nm">Warner, M.</span><span class="pcm-sy">MSFT</span><span class="pcm-b">▲ BUY</span><span class="pcm-am">$1M–$5M</span></div>
+        <div class="pcm-row"><span class="pcm-nm">Greene, M.T.</span><span class="pcm-sy">NVDA</span><span class="pcm-b">▲ BUY</span><span class="pcm-am">$50K–$100K</span></div>
+        <div class="pcm-row"><span class="pcm-nm">Khanna, R.</span><span class="pcm-sy">PLTR</span><span class="pcm-b">▲ BUY</span><span class="pcm-am">$15K–$50K</span></div>
+      </div>
+    </div>
+    <div class="pi">
+      <div class="ptag">Congressional Intelligence <span class="ps ps-live">Live Demo</span></div>
+      <div class="ptt">Pc — Trade<br>Tracker</div>
+      <p class="pd">Every stock trade by every U.S. Senator and Congress member — all 535 of them — tracked from public STOCK Act filings. Free to browse. Pro gets alerts.</p>
+      <div class="pbs">
+        <div class="pb"><div class="pbi">🔥</div><div class="pbt"><strong>Cluster Alerts</strong><span>3+ members buy the same stock before a vote — that's the signal that matters</span></div></div>
+        <div class="pb"><div class="pbi">📡</div><div class="pbt"><strong>Free Government Data</strong><span>congress.gov STOCK Act API — $0 data cost, fully public, fully legal</span></div></div>
+        <div class="pb"><div class="pbi">📱</div><div class="pbt"><strong>Pro SMS Alerts</strong><span>Get a text the day a member files — before it hits the news</span></div></div>
+        <div class="pb"><div class="pbi">🔍</div><div class="pbt"><strong>Filter by Member, Party, Ticker</strong><span>Follow specific senators, track your stocks, compare party trading patterns</span></div></div>
+      </div>
+      <div class="plnks"><a href="pc-congress-tracker.html" class="pl">View Live Demo →</a><a href="#intake" class="plg">Get Pro Access</a></div>
+    </div>
+  </div>
+
+  <!-- LAW FIRM -->
+  <div class="pc">
+    <div class="pv">
+      <div class="mock lw">
+        <div class="mbar" style="background:#0f0f0f;border-color:#1a1a1a;"><span class="lw-title">Smart Intake // Bankruptcy</span><span class="lw-prog">Step 3 of 5</span></div>
+        <div class="lw-pbar"><div class="lw-pfill"></div></div>
+        <div class="lw-q">
+          <div class="lw-ql">// 03 — Income & Employment</div>
+          <div class="lw-qt">What is your current employment status?</div>
+          <div class="lw-opt on"><span class="lw-opta">A</span> Employed full-time</div>
+          <div class="lw-opt"><span class="lw-opta">B</span> Self-employed / 1099</div>
+          <div class="lw-opt"><span class="lw-opta">C</span> Unemployed — last worked: ______</div>
+          <div class="lw-opt"><span class="lw-opta">D</span> Retired / Social Security</div>
+        </div>
+        <div class="lw-foot"><span class="lw-fl">Replaces 47-question paper form</span><span class="lw-fr">~4 min remaining</span></div>
+      </div>
+    </div>
+    <div class="pi">
+      <div class="ptag">Legal Automation <span class="ps ps-demo">Demo Ready</span></div>
+      <div class="ptt">Smart Intake<br>for Law Firms</div>
+      <p class="pd">Replace the 10-page bankruptcy, family law, or PI intake packet with a guided 4-minute mobile form. Attorney gets a clean organized file — not a handwritten mess.</p>
+      <div class="pbs">
+        <div class="pb"><div class="pbi">📋</div><div class="pbt"><strong>Replaces 10-Page Questionnaires</strong><span>Bankruptcy, family law, personal injury — any practice area, built to your forms</span></div></div>
+        <div class="pb"><div class="pbi">📱</div><div class="pbt"><strong>Mobile-First, Tap to Answer</strong><span>Clients complete it on their phone in the waiting room or before they arrive</span></div></div>
+        <div class="pb"><div class="pbi">⚡</div><div class="pbt"><strong>Instant Attorney Summary</strong><span>Organized intake summary emails to the attorney the moment client submits</span></div></div>
+        <div class="pb"><div class="pbi">🔗</div><div class="pbt"><strong>Auto-Populates Case Management</strong><span>Feeds Clio, MyCase, or any system — zero re-entry, zero transcription errors</span></div></div>
+      </div>
+      <div class="plnks"><a href="#intake" class="pl">Build This For My Firm →</a></div>
+    </div>
+  </div>
+
+  <!-- FLOORING -->
+  <div class="pc flip">
+    <div class="pv">
+      <div class="mock fl">
+        <div class="mbar" style="background:#0f0f0f;border-color:#1a1a1a;"><span class="fl-title">Flooring Takeoff Calculator</span><span class="fl-lang">ES | EN</span></div>
+        <div class="fl-bd">
+          <div class="fl-proj">Project: Martinez Residence — Full Home</div>
+          <div class="fl-rm"><div><div class="fl-rn">Master Bedroom</div><div class="fl-rm2">Engineered Hardwood · 3/8"</div></div><div class="fl-sq">247 sq ft</div></div>
+          <div class="fl-rm"><div><div class="fl-rn">Living Room</div><div class="fl-rm2">LVP · 5mm click-lock</div></div><div class="fl-sq">388 sq ft</div></div>
+          <div class="fl-rm"><div><div class="fl-rn">Kitchen</div><div class="fl-rm2">Porcelain Tile · 12×24</div></div><div class="fl-sq">164 sq ft</div></div>
+          <div class="fl-rm"><div><div class="fl-rn">Hallway</div><div class="fl-rm2">LVP · match living room</div></div><div class="fl-sq">82 sq ft</div></div>
+          <div class="fl-tot"><div><div class="fl-tl">Total + 10% Waste</div><div style="font-size:7px;color:#383838;margin-top:2px;font-family:var(--mono)">Incl. underlayment & transitions</div></div><div class="fl-tv">$4,820</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="pi">
+      <div class="ptag">Flooring Industry <span class="ps ps-demo">Demo Ready</span></div>
+      <div class="ptt">Flooring<br>Takeoff Tool</div>
+      <p class="pd">Automated material takeoffs, waste calculation, and quote generation. The thing shops charge $300 to do manually — now takes 90 seconds. Full Spanish support.</p>
+      <div class="pbs">
+        <div class="pb"><div class="pbi">📐</div><div class="pbt"><strong>Room-by-Room Takeoffs</strong><span>Enter dimensions, pick material type — it calculates everything including waste factor</span></div></div>
+        <div class="pb"><div class="pbi">💵</div><div class="pbt"><strong>Auto Quote Generation</strong><span>Material cost + labor + markup. PDF quote ready to send in 90 seconds flat</span></div></div>
+        <div class="pb"><div class="pbi">🇪🇸</div><div class="pbt"><strong>Full Spanish Support</strong><span>Every label, instruction, and output in Spanish — reach every customer</span></div></div>
+        <div class="pb"><div class="pbi">📦</div><div class="pbt"><strong>Supplier Order List</strong><span>Exact box counts by SKU handed straight to your supplier — no overbuying</span></div></div>
+      </div>
+      <div class="plnks"><a href="#intake" class="pl">Get This For My Shop →</a></div>
+    </div>
+  </div>
+
+  <!-- BATHROOM REMODEL -->
+  <div class="pc">
+    <div class="pv">
+      <div class="mock bt">
+        <div class="mbar" style="background:#0f0f0f;border-color:#1a1a1a;"><span class="bt-title">Bathroom Remodel Estimator</span></div>
+        <div class="bt-bd">
+          <div class="bt-scope">Master Bath · Mid-Range · 85 sq ft</div>
+          <div class="bt-row"><span class="bt-item">Demo & Prep</span><span class="bt-est">$800–$1,200</span></div>
+          <div class="bt-row"><span class="bt-item">Tile (floor + shower)</span><span class="bt-est">$1,400–$2,200</span></div>
+          <div class="bt-row"><span class="bt-item">Vanity + Install</span><span class="bt-est">$900–$1,600</span></div>
+          <div class="bt-row"><span class="bt-item">Plumbing Fixtures</span><span class="bt-est">$600–$1,100</span></div>
+          <div class="bt-row"><span class="bt-item">Shower Glass / Door</span><span class="bt-est">$700–$1,400</span></div>
+          <div class="bt-row"><span class="bt-item">Paint, Lighting, Misc</span><span class="bt-est">$400–$700</span></div>
+          <div class="bt-tot"><div><div class="bt-tl">Total Estimate Range</div><div class="bt-note">Contractor labor included</div></div><div class="bt-tv">$4.8K–$8.2K</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="pi">
+      <div class="ptag">Home Remodeling <span class="ps ps-demo">Demo Ready</span></div>
+      <div class="ptt">Bathroom<br>Remodel Calc</div>
+      <p class="pd">Homeowners pick size, finish level, and scope. They get a real cost breakdown — the same estimate a contractor charges $200 just to come out and provide. Except it's instant and generates you a lead.</p>
+      <div class="pbs">
+        <div class="pb"><div class="pbi">🛁</div><div class="pbt"><strong>Size + Scope Selection</strong><span>Half bath, full bath, master bath. Full gut or cosmetic refresh. Instant adjustment.</span></div></div>
+        <div class="pb"><div class="pbi">✨</div><div class="pbt"><strong>Finish Level Picker</strong><span>Builder grade, mid-range, or luxury — cost breakdown shifts in real time</span></div></div>
+        <div class="pb"><div class="pbi">📋</div><div class="pbt"><strong>Full Line-Item Breakdown</strong><span>Tile, vanity, plumbing, demo, labor — no mystery numbers, full transparency</span></div></div>
+        <div class="pb"><div class="pbi">📤</div><div class="pbt"><strong>Warm Leads Straight to You</strong><span>They get the estimate. You get their name, phone, and project scope — ready to close.</span></div></div>
+      </div>
+      <div class="plnks"><a href="#intake" class="pl">Build This Lead Tool →</a></div>
+    </div>
+  </div>
+
+</div><!-- /prods -->
+
+<!-- INDUSTRIES -->
+<section class="ind" id="industries">
+  <div class="se">Industries We Serve</div>
+  <h2 class="st" style="margin-bottom:0;">If You Work In It,<br><span>We Can Automate It.</span></h2>
+  <div class="ig">
+    <div class="ic"><div class="ic-ico">⚖️</div><div class="ic-nm">Law Firms</div><p class="ic-ds">Intake forms, document assembly, client follow-up, billing summaries — eliminate the admin that buries attorneys.</p><div class="ic-ft">Smart Intake · Doc Gen · Client Portal</div></div>
+    <div class="ic"><div class="ic-ico">🏠</div><div class="ic-nm">Real Estate</div><p class="ic-ds">Investor dashboards, listing alerts, tax analysis, cash flow calculators, and lead capture — any market, any niche.</p><div class="ic-ft">Market Intel · Tax Calc · Lead Capture</div></div>
+    <div class="ic"><div class="ic-ico">🪵</div><div class="ic-nm">Flooring & Tile</div><p class="ic-ds">Takeoff calculators, bilingual quotes, supplier order lists, and homeowner estimate tools.</p><div class="ic-ft">Takeoff · Spanish · Quote Gen</div></div>
+    <div class="ic"><div class="ic-ico">🔧</div><div class="ic-nm">Home Services</div><p class="ic-ds">HVAC, plumbing, electrical, roofing — estimate calculators, booking forms, automated follow-up.</p><div class="ic-ft">Estimate · Booking · Follow-Up</div></div>
+    <div class="ic"><div class="ic-ico">🚛</div><div class="ic-nm">Trucking & Fleet</div><p class="ic-ds">Compliance tracking, CARB testing reminders, route optimization, driver document management.</p><div class="ic-ft">Compliance · CARB · Scheduling</div></div>
+    <div class="ic"><div class="ic-ico">🏗️</div><div class="ic-nm">Construction</div><p class="ic-ds">Bid calculators, subcontractor tracking, project timelines, and homeowner remodel estimators.</p><div class="ic-ft">Bid Calc · Lead Gen · Tracking</div></div>
+    <div class="ic"><div class="ic-ico">🏥</div><div class="ic-nm">Medical & Dental</div><p class="ic-ds">Patient intake, insurance pre-screening, appointment reminders, treatment plan summaries.</p><div class="ic-ft">Intake · Insurance · Scheduling</div></div>
+    <div class="ic"><div class="ic-ico">📈</div><div class="ic-nm">Finance & Investing</div><p class="ic-ds">Portfolio dashboards, congressional trade trackers, market alerts, and client reporting.</p><div class="ic-ft">Trade Tracking · Alerts · Reports</div></div>
+  </div>
+</section>
+
+<!-- INTAKE -->
+<section class="intake" id="intake">
+  <div class="ig2">
+    <div class="il">
+      <div class="se">Free Discovery</div>
+      <h2>Tell Us<br><span>The Problem.</span></h2>
+      <p>Five questions. Four minutes. We find exactly what's costing you time — and build something that fixes it.</p>
+      <div class="ck"><div class="ckb">✓</div>Completely free · zero obligation</div>
+      <div class="ck"><div class="ckb">✓</div>Any industry, any business size</div>
+      <div class="ck"><div class="ckb">✓</div>Bryan responds within 24 hours</div>
+      <div class="ck"><div class="ckb">✓</div>Custom plan — not a generic pitch</div>
+    </div>
+    <div>
+      <form id="f" action="https://formspree.io/f/FORMSPREE_ID" method="POST">
+        <input type="hidden" name="_subject" value="🦍 New Silverback AI Lead"/>
+        <div class="fq">
+          <div class="fqn">// 01</div>
+          <div class="fql">What task do you dread most every week?</div>
+          <div class="chs">
+            <button type="button" class="ch" onclick="pick(this,'pain','Paperwork & compliance')"><span class="cha">A</span><div><div class="cht">Paperwork & Compliance</div><div class="chd">Forms, filings, reports — hours of zero value</div></div></button>
+            <button type="button" class="ch" onclick="pick(this,'pain','Scheduling & follow-ups')"><span class="cha">B</span><div><div class="cht">Scheduling & Follow-Ups</div><div class="chd">Chasing people, confirming things, constant reminders</div></div></button>
+            <button type="button" class="ch" onclick="pick(this,'pain','Spreadsheets & data entry')"><span class="cha">C</span><div><div class="cht">Spreadsheets & Data Entry</div><div class="chd">Same data in three places, copy-pasting all day</div></div></button>
+            <button type="button" class="ch" onclick="pick(this,'pain','Customer follow-up & sales')"><span class="cha">D</span><div><div class="cht">Customer Follow-Up & Sales</div><div class="chd">Leads slipping through the cracks</div></div></button>
+            <button type="button" class="ch" onclick="pick(this,'pain','other');document.getElementById('pt').style.display='block'"><span class="cha">E</span><div><div class="cht">Something Else</div><div class="chd">I'll describe it below ↓</div></div></button>
+          </div>
+          <input type="hidden" name="pain" id="pain_v"/>
+          <input type="text" class="ti" name="pain_detail" id="pt" placeholder="Describe it in one sentence..." style="display:none;margin-top:10px;"/>
+        </div>
+        <div class="fq">
+          <div class="fqn">// 02</div>
+          <div class="fql">If that was handled — what would you do with that time?</div>
+          <div class="chs">
+            <button type="button" class="ch" onclick="pick(this,'why','More family time')"><span class="cha">A</span><div><div class="cht">More Time With Family</div><div class="chd">Present without work hanging over me</div></div></button>
+            <button type="button" class="ch" onclick="pick(this,'why','Grow the business')"><span class="cha">B</span><div><div class="cht">Grow The Business</div><div class="chd">I work in it. I want to work on it.</div></div></button>
+            <button type="button" class="ch" onclick="pick(this,'why','Less stress')"><span class="cha">C</span><div><div class="cht">Less Stress & Better Sleep</div><div class="chd">Mental load never stops. I want control back.</div></div></button>
+            <button type="button" class="ch" onclick="pick(this,'why','All three')"><span class="cha">D</span><div><div class="cht">All Three — Running On Fumes</div><div class="chd">Business, family, sleep. Something has to change.</div></div></button>
+          </div>
+          <input type="hidden" name="outcome" id="why_v"/>
+        </div>
+        <div class="fq">
+          <div class="fqn">// 03</div>
+          <div class="fql">What industry are you in?</div>
+          <input type="text" class="ti" name="industry" placeholder="e.g. Flooring, Law, Real Estate, HVAC, Trucking..."/>
+        </div>
+        <div class="fq">
+          <div class="fqn">// 04</div>
+          <div class="fql">What would "fixed" look like?</div>
+          <div class="chs" style="margin-bottom:10px;">
+            <button type="button" class="ch" onclick="pick(this,'dream','Fully automatic')"><span class="cha">A</span><div><div class="cht">Fully Automatic</div><div class="chd">Runs in background. Never think about it again.</div></div></button>
+            <button type="button" class="ch" onclick="pick(this,'dream','10 min instead of 2 hours')"><span class="cha">B</span><div><div class="cht">10 Minutes Instead of 2 Hours</div><div class="chd">Still touch it — but fast and painless</div></div></button>
+            <button type="button" class="ch" onclick="pick(this,'dream','One dashboard')"><span class="cha">C</span><div><div class="cht">One Dashboard — Everything in One Place</div><div class="chd">Single source of truth. No more scattered info.</div></div></button>
+          </div>
+          <input type="hidden" name="ideal" id="dream_v"/>
+          <textarea class="ta" name="ideal_detail" placeholder="Describe the dream in your own words (optional)..."></textarea>
+        </div>
+        <div class="fq">
+          <div class="fqn">// Contact</div>
+          <div class="fql">Where do we reach you?</div>
+          <input type="text" class="ti" name="name" placeholder="Your name *" required style="margin-bottom:12px;"/>
+          <input type="email" class="ti" name="email" placeholder="Email *" required style="margin-bottom:12px;"/>
+          <input type="tel" class="ti" name="phone" placeholder="Phone — for SMS follow-up (optional)"/>
+        </div>
+        <button type="submit" class="subbtn">Submit — Let's Solve This →</button>
+        <div class="fnote">// No pitch · No spam · Bryan responds within 24 hours</div>
+      </form>
+      <div class="sbox" id="sb"><div style="font-size:50px">🦍</div><h3>We've Got You.</h3><p>Your answers are in. Bryan reviews everything personally and reaches out within 24 hours with a specific plan — not a generic pitch.<br><br>Go do something you actually want to do.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER SECTION -->
+<section style="padding:100px 56px;position:relative;z-index:5;background:var(--s1);border-top:1px solid var(--b1);overflow:hidden;">
+  <!-- ambient glow -->
+  <div style="position:absolute;top:-100px;left:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(180,180,180,.05) 0%,transparent 65%);pointer-events:none;"></div>
+
+  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:center;">
+
+    <!-- LEFT — photo placeholder + name block -->
+    <div style="position:relative;">
+      <!-- The "silverback" graphic — dark hair / silver streaks -->
+      <div style="width:100%;aspect-ratio:4/5;background:var(--s2);border:1px solid var(--b2);position:relative;overflow:hidden;display:flex;align-items:flex-end;">
+        <!-- Decorative background pattern suggesting a silverback -->
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(180,180,180,.04) 0%,transparent 60%);"></div>
+        <!-- Big initials as placeholder — replace with actual photo -->
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:160px;letter-spacing:-8px;line-height:1;background:linear-gradient(180deg,#2a2a2a 0%,#1a1a1a 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;user-select:none;">BG</div>
+        </div>
+        <!-- Silver streak lines — the visual metaphor -->
+        <div style="position:absolute;top:0;left:0;right:0;bottom:0;">
+          <div style="position:absolute;top:0;left:38%;width:1px;height:100%;background:linear-gradient(180deg,transparent,rgba(200,200,180,.08) 30%,rgba(220,220,200,.14) 55%,rgba(200,200,180,.06) 75%,transparent);"></div>
+          <div style="position:absolute;top:0;left:52%;width:1px;height:100%;background:linear-gradient(180deg,transparent,rgba(180,180,160,.06) 40%,rgba(200,200,180,.1) 60%,rgba(180,180,160,.04) 80%,transparent);"></div>
+          <div style="position:absolute;top:0;left:63%;width:1px;height:100%;background:linear-gradient(180deg,transparent,rgba(160,160,140,.05) 50%,rgba(180,180,160,.09) 65%,transparent);"></div>
+        </div>
+        <!-- Name plate at bottom -->
+        <div style="position:relative;z-index:2;width:100%;padding:24px;background:linear-gradient(transparent,rgba(8,8,8,.95));border-top:1px solid var(--b1);">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px;background:linear-gradient(135deg,#fff 0%,#a0a0a0 35%,#d8d8d8 60%,#787878 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Bryan Gillis</div>
+          <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin-top:3px;">Founder · Silverback AI</div>
+        </div>
+      </div>
+      <!-- Credential chips below photo -->
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;">
+        <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;padding:5px 12px;border:1px solid var(--b1);color:var(--dim);text-transform:uppercase;">Charlestown, MA</div>
+        <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;padding:5px 12px;border:1px solid var(--b1);color:var(--dim);text-transform:uppercase;">$7M Flooring Co.</div>
+        <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;padding:5px 12px;border:1px solid var(--b1);color:var(--dim);text-transform:uppercase;">Marriott Hotels</div>
+        <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;padding:5px 12px;border:1px solid var(--b1);color:var(--dim);text-transform:uppercase;">Trinidad & Tobago</div>
+        <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;padding:5px 12px;border:1px solid var(--b1);color:var(--dim);text-transform:uppercase;">Napa, CA</div>
+      </div>
+    </div>
+
+    <!-- RIGHT — The story -->
+    <div>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:4px;color:var(--dim);text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:12px;">
+        <span style="display:block;width:22px;height:1px;background:#2a2a2a;"></span>Why This Works
+      </div>
+
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,5vw,66px);line-height:.95;letter-spacing:2px;color:var(--w);margin-bottom:28px;">Most AI Agencies<br>Have Never Run<br><span style="background:linear-gradient(135deg,#fff 0%,#a0a0a0 35%,#d8d8d8 60%,#787878 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">A Real Business.</span></h2>
+
+      <p style="font-size:16px;font-weight:300;color:#666;line-height:1.9;margin-bottom:20px;">I grew up in Charlestown, Massachusetts — where you don't learn things in a classroom, you learn them by doing. That shaped everything.</p>
+
+      <p style="font-size:16px;font-weight:300;color:#666;line-height:1.9;margin-bottom:20px;">Before AI, I built a flooring company to <strong style="color:#888;font-weight:400;">$6–7 million in annual revenue</strong>. We laid floors in Marriott hotels up and down the coast, did custom residential work in Napa wine country, and ran commercial projects across Trinidad and Tobago. I've done takeoffs by hand at midnight before a 6am job site call. I've chased invoices. I've hired crews and fired crews. I've watched jobs go sideways because someone copied a number wrong into a spreadsheet.</p>
+
+      <p style="font-size:16px;font-weight:300;color:#666;line-height:1.9;margin-bottom:24px;">That experience is the edge. I don't just understand how AI works — I understand the <strong style="color:#888;font-weight:400;">end user</strong>. I know what keeps a flooring contractor up at 2am because I was that contractor.</p>
+
+      <!-- Pull quote -->
+      <div style="border-left:2px solid #2a2a2a;padding:20px 28px;margin:28px 0;position:relative;background:rgba(255,255,255,.015);">
+        <div style="position:absolute;top:-1px;left:0;right:0;height:1px;background:linear-gradient(135deg,#fff 0%,#a0a0a0 35%,#d8d8d8 60%,#787878 100%);opacity:.25;"></div>
+        <p style="font-family:'Bebas Neue',sans-serif;font-size:clamp(22px,2.5vw,30px);letter-spacing:1px;color:var(--w);line-height:1.2;margin-bottom:0;">I also know what it's like to go bankrupt when things break.</p>
+      </div>
+
+      <p style="font-size:16px;font-weight:300;color:#666;line-height:1.9;margin-bottom:24px;">I know what it costs. Not just financially — what it costs in sleep, in relationships, in confidence. And I know what it costs a contractor in California who can't afford to play by the rules, or doesn't even know the rules changed, because <strong style="color:#888;font-weight:400;">California does a terrible job of telling you a new mandate exists</strong>.</p>
+
+      <p style="font-size:16px;font-weight:300;color:#666;line-height:1.9;margin-bottom:24px;">One day your license is fine. The next you're told it's flagged, you owe $16,000 in fines, and you can't bid another job until it's cleared. Not because you were cutting corners — because nobody told you the rule changed. That's not a character failure. That's a systems failure. And it's <strong style="color:#888;font-weight:400;">exactly the kind of problem automation can eliminate</strong>.</p>
+
+      <p style="font-size:16px;font-weight:300;color:#666;line-height:1.9;margin-bottom:36px;">A contractor takes a job in a new county — there's a $39 local business license they don't know about. We can build a tool that checks that before the contract is signed. Before the crew drives out. Before the problem exists. That's what real-world experience builds into software that a developer who's never been on a job site never thinks to include.</p>
+
+      <!-- The defining line -->
+      <div style="background:var(--s2);border:1px solid var(--b2);padding:28px 32px;position:relative;overflow:hidden;margin-bottom:32px;">
+        <div style="position:absolute;top:0;left:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,#888,transparent);"></div>
+        <p style="font-family:'Bebas Neue',sans-serif;font-size:clamp(26px,3vw,38px);letter-spacing:2px;line-height:1.1;background:linear-gradient(135deg,#fff 0%,#a0a0a0 35%,#d8d8d8 60%,#787878 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;">"I've Failed More Times Than Most People Have Even Tried."</p>
+        <p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--dim);letter-spacing:1px;">That's not a weakness. That's the only real education.</p>
+      </div>
+
+      <p style="font-size:15px;font-weight:300;color:#505050;line-height:1.9;margin-bottom:32px;">I built Silverback AI because I've lived inside the problems we solve. Every tool we build has a real failure behind it — a real job site, a real invoice, a real moment where the right automation would have changed everything. That's not something you learn from a tutorial. That's something you earn.</p>
+
+      <a href="#contact" style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#fff 0%,#a0a0a0 35%,#d8d8d8 60%,#787878 100%);color:#080808;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:16px 32px;text-decoration:none;font-weight:500;transition:all .3s;box-shadow:0 0 18px rgba(200,200,200,.1);">Work With Someone Who Gets It →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTRACTOR COMPLIANCE TEASER -->
+<div style="background:var(--bg);border-top:1px solid var(--b1);border-bottom:1px solid var(--b1);padding:52px 56px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;position:relative;z-index:5;">
+  <div style="padding:32px;background:var(--s1);border:1px solid var(--b1);position:relative;overflow:hidden;">
+    <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(135deg,#fff,#888);opacity:.2;"></div>
+    <div style="font-size:22px;margin-bottom:14px;">⚠️</div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1px;color:var(--w);margin-bottom:8px;">California Compliance Check</div>
+    <p style="font-size:12px;font-weight:300;color:var(--dim);line-height:1.75;margin-bottom:14px;">Before you take a job in a new county — know exactly what licenses, permits, and mandates apply. Built for California contractors who can't afford a surprise $16K fine.</p>
+    <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:#404040;text-transform:uppercase;">Coming Soon</div>
+  </div>
+  <div style="padding:32px;background:var(--s1);border:1px solid var(--b1);">
+    <div style="font-size:22px;margin-bottom:14px;">📋</div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1px;color:var(--w);margin-bottom:8px;">Project Pre-Flight Checklist</div>
+    <p style="font-size:12px;font-weight:300;color:var(--dim);line-height:1.75;margin-bottom:14px;">License in that county? Insurance current? Permits pulled? CARB compliant on your equipment? A checklist that runs before every project so nothing bites you mid-job.</p>
+    <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:#404040;text-transform:uppercase;">Coming Soon</div>
+  </div>
+  <div style="padding:32px;background:var(--s1);border:1px solid var(--b1);">
+    <div style="font-size:22px;margin-bottom:14px;">📬</div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1px;color:var(--w);margin-bottom:8px;">Mandate Alert System</div>
+    <p style="font-size:12px;font-weight:300;color:var(--dim);line-height:1.75;margin-bottom:14px;">California issues new contractor mandates constantly and notifies almost nobody. This watches for changes that affect your license class and texts you before the deadline hits.</p>
+    <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:#404040;text-transform:uppercase;">Coming Soon</div>
+  </div>
+</div>
+
+<footer>
+  <div class="fl2">
+    <div class="lhex" style="width:28px;height:28px;font-size:13px;">🦍</div>
+    <div><div class="flt">SILVERBACK AI</div><div class="fls">silverbackai.agent</div></div>
+  </div>
+  <div style="font-family:var(--bb);font-size:17px;letter-spacing:3px;color:var(--dimmer);">What Keeps You Up At Night?</div>
+  <div class="fcp">© 2025 Silverback AI<br><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7b191c121717120842423b1c161a121755181416">[email&#160;protected]</a></div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+function pick(btn,field,val){
+  btn.closest('.chs').querySelectorAll('.ch').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById(field+'_v').value=val;
+}
+document.getElementById('f').addEventListener('submit',async function(e){
+  e.preventDefault();
+  try{await fetch(this.action,{method:'POST',body:new FormData(this),heade

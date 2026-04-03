@@ -642,6 +642,202 @@ footer{padding:38px 60px;border-top:1px solid var(--b1);display:flex;justify-con
   </div>
 </div>
 
+<!-- ═══════════════════════════════════════════════════════════════
+     COMMANDER PANEL — Agent Briefing & Decision Interface
+     Agents surface their status, blockers, and action requests here.
+     Bryan reviews and approves/rejects from his phone on the road.
+════════════════════════════════════════════════════════════════ -->
+<section id="commander" style="background:var(--bg);border-top:1px solid var(--b1);padding:80px 60px;position:relative;z-index:5;overflow:hidden;">
+
+  <!-- Ambient glow -->
+  <div style="position:absolute;top:-80px;right:-80px;width:500px;height:500px;background:radial-gradient(circle,rgba(200,200,200,.04) 0%,transparent 65%);pointer-events:none;"></div>
+
+  <!-- Section header -->
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:24px;margin-bottom:52px;">
+    <div>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:4px;color:var(--sd);text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:12px;">
+        <span style="display:block;width:22px;height:1px;background:#2a2a2a;"></span>Agent Briefing Room
+      </div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,5vw,66px);line-height:.95;letter-spacing:2px;color:var(--w);">
+        Commander<br><span style="background:linear-gradient(135deg,#fff 0%,#a0a0a0 35%,#d8d8d8 60%,#787878 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Decision Panel.</span>
+      </h2>
+      <p style="font-size:15px;font-weight:300;color:var(--dim);margin-top:14px;max-width:540px;line-height:1.8;">Each agent below has surfaced what it needs from you. Review, decide, and move on. Built for the road — one tap per decision.</p>
+    </div>
+    <!-- Live status badge -->
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+      <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.03);border:1px solid var(--b2);padding:10px 18px;">
+        <span style="width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px rgba(61,220,132,.5);animation:pulse 2s ease-in-out infinite;"></span>
+        <span style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--sm);text-transform:uppercase;">5 Agents Active</span>
+      </div>
+      <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--dimmer);text-transform:uppercase;">Last sync: just now</div>
+    </div>
+  </div>
+
+  <!-- Priority queue header -->
+  <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;">
+    <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--dimmer);text-transform:uppercase;">Priority Queue</div>
+    <div style="flex:1;height:1px;background:var(--b1);"></div>
+    <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--dimmer);text-transform:uppercase;">3 Need Decision · 2 Monitoring</div>
+  </div>
+
+  <!-- Agent cards grid -->
+  <div style="display:flex;flex-direction:column;gap:3px;margin-bottom:40px;" id="agent-cards">
+
+    <!-- ── AGENT 1: CUSTOMER OUTREACH (NEEDS DECISION) ── -->
+    <div class="agent-card" data-status="decision" style="background:var(--s1);border:1px solid rgba(255,200,50,.18);position:relative;overflow:hidden;transition:all .3s;">
+      <div style="position:absolute;top:0;left:0;bottom:0;width:3px;background:linear-gradient(180deg,#ffc832,#ff8c00);"></div>
+      <div style="padding:28px 32px 28px 40px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start;">
+        <!-- Left: Agent identity + brief -->
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+            <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;color:#ffc832;text-transform:uppercase;background:rgba(255,200,50,.08);border:1px solid rgba(255,200,50,.2);padding:4px 10px;">⚡ Needs Decision</div>
+            <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--dimmer);text-transform:uppercase;">Customer Outreach Agent · 14 min ago</div>
+          </div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;color:var(--w);margin-bottom:10px;">Dave Cowan — Follow-Up Ready</div>
+          <p style="font-size:14px;font-weight:300;color:var(--dim);line-height:1.75;max-width:640px;margin-bottom:16px;">Dave opened your last email twice but hasn't replied. It's been 6 days. I've drafted a follow-up that references his fleet size (14 trucks) and the upcoming April 15 CARB deadline. Ready to send — just need your go-ahead.</p>
+          <!-- Context chips -->
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;">
+            <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--sd);background:var(--s2);border:1px solid var(--b1);padding:4px 10px;">14-truck fleet</span>
+            <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--sd);background:var(--s2);border:1px solid var(--b1);padding:4px 10px;">Opened: 2×</span>
+            <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;color:#ffc832;background:rgba(255,200,50,.06);border:1px solid rgba(255,200,50,.15);padding:4px 10px;">Deadline: Apr 15</span>
+            <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--sd);background:var(--s2);border:1px solid var(--b1);padding:4px 10px;">San Diego</span>
+          </div>
+          <!-- Draft preview -->
+          <div style="background:rgba(255,255,255,.02);border:1px solid var(--b1);border-left:2px solid rgba(255,200,50,.3);padding:16px 20px;font-size:13px;color:#555;line-height:1.75;font-family:'DM Mono',monospace;">
+            <div style="font-size:9px;letter-spacing:2px;color:var(--dimmer);text-transform:uppercase;margin-bottom:8px;">Draft Preview</div>
+            "Hey Dave — just circling back. With the April 15 CARB deadline coming up fast, wanted to make sure your 14 trucks are covered. We can do the full fleet in one visit at your yard. Want to lock in a date this week?"
+          </div>
+        </div>
+        <!-- Right: Decision buttons -->
+        <div style="display:flex;flex-direction:column;gap:10px;min-width:160px;">
+          <button onclick="agentDecision(this,'approve')" style="background:linear-gradient(135deg,#fff 0%,#a0a0a0 35%,#d8d8d8 60%,#787878 100%);color:#080808;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:14px 20px;border:none;cursor:pointer;transition:all .3s;font-weight:500;">✓ Send It</button>
+          <button onclick="agentDecision(this,'edit')" style="background:transparent;color:var(--sm);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:14px 20px;border:1px solid var(--b2);cursor:pointer;transition:all .3s;">✎ Edit First</button>
+          <button onclick="agentDecision(this,'skip')" style="background:transparent;color:var(--dimmer);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:14px 20px;border:1px solid rgba(255,255,255,.04);cursor:pointer;transition:all .3s;">✕ Skip</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── AGENT 2: SILVERBACKAI.AGENCY FIX (NEEDS DECISION) ── -->
+    <div class="agent-card" data-status="decision" style="background:var(--s1);border:1px solid rgba(255,80,80,.18);position:relative;overflow:hidden;transition:all .3s;">
+      <div style="position:absolute;top:0;left:0;bottom:0;width:3px;background:linear-gradient(180deg,#ff5050,#cc0000);"></div>
+      <div style="padding:28px 32px 28px 40px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start;">
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+            <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;color:#ff5050;text-transform:uppercase;background:rgba(255,80,80,.08);border:1px solid rgba(255,80,80,.2);padding:4px 10px;">🔴 Site Down</div>
+            <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--dimmer);text-transform:uppercase;">Deployment Agent · 2 hr ago</div>
+          </div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;color:var(--w);margin-bottom:10px;">silverbackai.agency Is Broken</div>
+          <p style="font-size:14px;font-weight:300;color:var(--dim);line-height:1.75;max-width:640px;margin-bottom:16px;">The wrong Worker is deployed to your domain — it's running the Clean Truck Check code and throwing Error 1101. The correct homepage is ready in GitHub. I can push the fix in under 60 seconds. Just say the word.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:0;">
+            <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;color:#ff5050;background:rgba(255,80,80,.06);border:1px solid rgba(255,80,80,.15);padding:4px 10px;">Error 1101</span>
+            <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--sd);background:var(--s2);border:1px solid var(--b1);padding:4px 10px;">Fix ready in GitHub</span>
+            <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--sd);background:var(--s2);border:1px solid var(--b1);padding:4px 10px;">~60 sec to deploy</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;min-width:160px;">
+          <button onclick="agentDecision(this,'approve')" style="background:linear-gradient(135deg,#fff 0%,#a0a0a0 35%,#d8d8d8 60%,#787878 100%);color:#080808;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:14px 20px;border:none;cursor:pointer;transition:all .3s;font-weight:500;">✓ Deploy Fix</button>
+          <button onclick="agentDecision(this,'skip')" style="background:transparent;color:var(--dimmer);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:14px 20px;border:1px solid rgba(255,255,255,.04);cursor:pointer;transition:all .3s;">✕ Not Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── AGENT 3: SQUARESPACE BILLING (NEEDS DECISION) ── -->
+    <div class="agent-card" data-status="decision" style="background:var(--s1);border:1px solid rgba(255,200,50,.18);position:relative;overflow:hidden;transition:all .3s;">
+      <div style="position:absolute;top:0;left:0;bottom:0;width:3px;background:linear-gradient(180deg,#ffc832,#ff8c00);"></div>
+      <div style="padding:28px 32px 28px 40px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start;">
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+            <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;color:#ffc832;text-transform:uppercase;background:rgba(255,200,50,.08);border:1px solid rgba(255,200,50,.2);padding:4px 10px;">⚡ Needs Decision</div>
+            <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--dimmer);text-transform:uppercase;">Billing Agent · 1 day ago</div>
+          </div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;color:var(--w);margin-bottom:10px;">Squarespace — Renewal in 8 Days</div>
+          <p style="font-size:14px;font-weight:300;color:var(--dim);line-height:1.75;max-width:640px;margin-bottom:16px;">Your Squarespace Business plan renews April 11 at $33/mo. I checked — the same site could run on Cloudflare Pages for $0. Want me to migrate it, or just auto-renew and move on?</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--sd);background:var(--s2);border:1px solid var(--b1);padding:4px 10px;">$33/mo renewing</span>
+            <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;color:#3ddc84;background:rgba(61,220,132,.06);border:1px solid rgba(61,220,132,.15);padding:4px 10px;">CF Pages = $0 alternative</span>
+            <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;color:#ffc832;background:rgba(255,200,50,.06);border:1px solid rgba(255,200,50,.15);padding:4px 10px;">Renews Apr 11</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;min-width:160px;">
+          <button onclick="agentDecision(this,'approve')" style="background:linear-gradient(135deg,#fff 0%,#a0a0a0 35%,#d8d8d8 60%,#787878 100%);color:#080808;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:14px 20px;border:none;cursor:pointer;transition:all .3s;font-weight:500;">✓ Migrate It</button>
+          <button onclick="agentDecision(this,'edit')" style="background:transparent;color:var(--sm);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:14px 20px;border:1px solid var(--b2);cursor:pointer;transition:all .3s;">↻ Auto-Renew</button>
+          <button onclick="agentDecision(this,'skip')" style="background:transparent;color:var(--dimmer);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:14px 20px;border:1px solid rgba(255,255,255,.04);cursor:pointer;transition:all .3s;">✕ Remind Later</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── AGENT 4: GMAIL MONITORING (WATCHING) ── -->
+    <div class="agent-card" data-status="monitoring" style="background:var(--s1);border:1px solid var(--b1);position:relative;overflow:hidden;transition:all .3s;">
+      <div style="position:absolute;top:0;left:0;bottom:0;width:3px;background:linear-gradient(180deg,#3ddc84,#1a8c4a);"></div>
+      <div style="padding:22px 32px 22px 40px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;">
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+            <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;color:#3ddc84;text-transform:uppercase;background:rgba(61,220,132,.06);border:1px solid rgba(61,220,132,.15);padding:4px 10px;">● Monitoring</div>
+            <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--dimmer);text-transform:uppercase;">Gmail Agent · Live</div>
+          </div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--w);margin-bottom:6px;">Inbox — 3 Customers Replied Today</div>
+          <p style="font-size:13px;font-weight:300;color:var(--dimmer);line-height:1.65;">MC Transportation, Oakland Container Trucking, R&A Trucking all replied. No action needed yet — all are scheduling confirmations. I'll escalate if anything requires a decision.</p>
+        </div>
+        <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--dimmer);text-transform:uppercase;white-space:nowrap;">No action needed</div>
+      </div>
+    </div>
+
+    <!-- ── AGENT 5: CARB COMPLIANCE MONITOR (WATCHING) ── -->
+    <div class="agent-card" data-status="monitoring" style="background:var(--s1);border:1px solid var(--b1);position:relative;overflow:hidden;transition:all .3s;">
+      <div style="position:absolute;top:0;left:0;bottom:0;width:3px;background:linear-gradient(180deg,#3ddc84,#1a8c4a);"></div>
+      <div style="padding:22px 32px 22px 40px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;">
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+            <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;color:#3ddc84;text-transform:uppercase;background:rgba(61,220,132,.06);border:1px solid rgba(61,220,132,.15);padding:4px 10px;">● Monitoring</div>
+            <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--dimmer);text-transform:uppercase;">CARB Compliance Agent · Live</div>
+          </div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--w);margin-bottom:6px;">All Sites Green — No Deadline Conflicts</div>
+          <p style="font-size:13px;font-weight:300;color:var(--dimmer);line-height:1.65;">Monitoring all 5 CARB testing domains. No missed deadlines, no failed tests in queue. Next escalation trigger: if a customer misses their test window by 48 hours.</p>
+        </div>
+        <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:#3ddc84;text-transform:uppercase;white-space:nowrap;">All clear</div>
+      </div>
+    </div>
+
+  </div><!-- /agent-cards -->
+
+  <!-- Bottom bar: Add agent request -->
+  <div style="border:1px dashed var(--b2);padding:24px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;color:var(--dimmer);margin-bottom:4px;">Add an Agent to This Panel</div>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--dimmer);text-transform:uppercase;">Any agent can be wired to surface decisions here — Gmail, Cloudflare, Calendar, Billing, Customers</div>
+    </div>
+    <a href="#contact" style="display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--sm);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:14px 28px;text-decoration:none;border:1px solid var(--b2);transition:all .3s;">Request Agent →</a>
+  </div>
+
+</section>
+
+<style>
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.agent-card:hover{background:var(--s2)!important;}
+.agent-card button:hover{opacity:.8;transform:translateY(-1px);}
+</style>
+
+<script>
+function agentDecision(btn, action){
+  const card = btn.closest('.agent-card');
+  const title = card.querySelector('[style*="Bebas Neue"][style*="26px"]')?.innerText || 'Task';
+  const msgs = {
+    approve: ['✓ Done — executing now.', '✓ Confirmed. Agent is on it.', '✓ Approved. Deploying.'],
+    edit:    ['Opening for edit...', 'Pulling up draft...'],
+    skip:    ['Skipped. I\'ll resurface this tomorrow.', 'Got it — skipping for now.']
+  };
+  const msg = msgs[action][Math.floor(Math.random()*msgs[action].length)];
+  // Replace the button column with a confirmation
+  const btnCol = btn.closest('[style*="flex-direction:column"]') || btn.parentElement;
+  btnCol.innerHTML = `<div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;color:${action==='approve'?'#3ddc84':action==='skip'?'#555':'#ffc832'};text-align:right;line-height:1.8;">${msg}</div>`;
+  // Dim the card
+  card.style.opacity = '0.5';
+  card.style.pointerEvents = 'none';
+  // Update counter
+  const remaining = document.querySelectorAll('.agent-card[data-status="decision"][style*="pointer-events: none"]').length;
+}
+</script>
+
 <footer>
   <div class="fl2">
     <div class="lhex" style="width:28px;height:28px;font-size:13px;">🦍</div>

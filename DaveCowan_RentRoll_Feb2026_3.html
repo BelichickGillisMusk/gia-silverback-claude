@@ -1272,6 +1272,12 @@ document.getElementById('all-collected-val').textContent = '$' + allCollected.to
 
 let pendingMatches = [];
 
+function escHtml(s){
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
+}
+
 function handleBankDrop(e){
   const file = e.dataTransfer.files[0];
   if(file) processBankFile(file);
@@ -1450,17 +1456,17 @@ function renderImportResults(filename, matches, unmatched){
       <div style="display:grid;grid-template-columns:auto 1fr auto auto auto;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border);background:${i%2?'#fafcf8':'#fff'};">
         <input type="checkbox" checked id="match-cb-${i}" style="width:18px;height:18px;accent-color:var(--green);cursor:pointer;">
         <div>
-          <div style="font-size:15px;font-weight:800;color:var(--txt);">${m.unit.tenant} <span style="font-size:12px;color:var(--dim);font-family:var(--mono);">${m.unit.propName} · ${m.unit.unit}</span></div>
-          <div style="font-family:var(--mono);font-size:12px;font-weight:600;color:var(--dim);margin-top:2px;">${m.tx.date} · ${m.tx.desc.substring(0,50)}</div>
+          <div style="font-size:15px;font-weight:800;color:var(--txt);">${escHtml(m.unit.tenant)} <span style="font-size:12px;color:var(--dim);font-family:var(--mono);">${escHtml(m.unit.propName)} · ${escHtml(m.unit.unit)}</span></div>
+          <div style="font-family:var(--mono);font-size:12px;font-weight:600;color:var(--dim);margin-top:2px;">${escHtml(m.tx.date)} · ${escHtml(m.tx.desc.substring(0,50))}</div>
         </div>
         <div style="font-family:var(--mono);font-size:16px;font-weight:800;color:var(--paid-g);">$${m.tx.amt.toLocaleString()}</div>
         <span style="font-family:var(--mono);font-size:11px;font-weight:800;padding:4px 10px;border-radius:12px;
           ${m.newStatus==='paid'?'background:var(--paid-bg);color:var(--paid-g);border:1.5px solid var(--paid-bd);':'background:var(--amber-bg);color:var(--amber);border:1.5px solid var(--amber-bd);'}">
-          ${m.newStatus.toUpperCase()}
+          ${escHtml(m.newStatus.toUpperCase())}
         </span>
         <span style="font-family:var(--mono);font-size:10px;font-weight:800;padding:3px 8px;border-radius:3px;
           ${m.confidence==='HIGH'?'background:#e4f7ee;color:#0a7a45;':m.confidence==='MED'?'background:var(--amber-bg);color:var(--amber);':'background:var(--red-bg);color:var(--red);'}">
-          ${m.confidence}
+          ${escHtml(m.confidence)}
         </span>
       </div>
     `).join('');
@@ -1474,7 +1480,7 @@ function renderImportResults(filename, matches, unmatched){
     unmatchEl.innerHTML = unmatched.map((tx,i) => `
       <div style="display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border);background:${i%2?'#fefaf8':'#fff8f6'};">
         <div>
-          <div style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--dim);">${tx.date} · ${tx.desc.substring(0,60)}</div>
+          <div style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--dim);">${escHtml(tx.date)} · ${escHtml(tx.desc.substring(0,60))}</div>
           <div style="font-size:12px;font-weight:600;color:var(--dim);">Could be: non-rent deposit, fee, or tenant not in system</div>
         </div>
         <div style="font-family:var(--mono);font-size:15px;font-weight:800;color:var(--red);">$${tx.amt.toLocaleString()}</div>

@@ -1,9 +1,55 @@
 {
   "cleanUrls": false,
   "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    }
+  ],
   "redirects": [
     {
       "source": "/",
+      "destination": "/silverback-homepage.html",
+      "permanent": false
+    },
+    {
+      "source": "/DaveCowan_RentRoll_Feb2026_3.html",
+      "destination": "/silverback-homepage.html",
+      "permanent": false
+    },
+    {
+      "source": "/dmc-splash.html",
+      "destination": "/silverback-homepage.html",
+      "permanent": false
+    },
+    {
+      "source": "/cloudbuild.yaml",
+      "destination": "/silverback-homepage.html",
+      "permanent": false
+    },
+    {
+      "source": "/Dockerfile",
+      "destination": "/silverback-homepage.html",
+      "permanent": false
+    },
+    {
+      "source": "/DEPLOY.md",
+      "destination": "/silverback-homepage.html",
+      "permanent": false
+    },
+    {
+      "source": "/scripts/:path*",
+      "destination": "/silverback-homepage.html",
+      "permanent": false
+    },
+    {
+      "source": "/.dockerignore",
       "destination": "/silverback-homepage.html",
       "permanent": false
     }

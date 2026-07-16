@@ -1,3 +1,8 @@
 .git
 .gitignore
 *.zip
+cloudbuild.yaml
+Dockerfile
+DEPLOY.md
+scripts/
+.dockerignore
